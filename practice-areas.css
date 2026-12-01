@@ -1,0 +1,606 @@
+/* Scoped styles; no framework or global element resets required. */
+body {
+    margin: 0;
+    background: #f4eee5 url('assets/intro-bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Font faces for hero typography */
+@font-face {
+    font-family: "Marcellus";
+    src: url("assets/fonts/marcellus-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("assets/fonts/dm-sans-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Hero section for practice areas page */
+.hero.practice-hero {
+    --hero-ink: #f4eee3;
+    --hero-gold: #b8967e;
+    position: relative;
+    height: calc(100svh - 98px);
+    min-height: 500px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero.practice-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg,
+            rgba(7, 9, 13, .7) 0%,
+            rgba(7, 9, 13, .5) 36%,
+            rgba(7, 9, 13, .1) 68%,
+            rgba(7, 9, 13, .3) 100%),
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .025) 0%,
+            transparent 22%,
+            rgba(0, 0, 0, .2) 100%);
+}
+
+.hero.practice-hero .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1320px, calc(100% - 120px));
+    height: 100%;
+    margin: 0 auto;
+    padding: clamp(54px, 7vh, 86px) 0 clamp(44px, 6vh, 72px);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.hero.practice-hero .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding-left: 0;
+}
+
+.hero.practice-hero .eyebrow {
+    position: relative;
+    margin: 0 0 20px;
+    color: var(--hero-gold);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 30px;
+    text-transform: uppercase;
+}
+
+.hero.practice-hero h1 {
+    position: relative;
+    margin: 0;
+    color: var(--hero-ink);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 5.55vw, 72px);
+    font-weight: 400;
+    line-height: 1.175;
+    letter-spacing: normal;
+}
+
+.hero.practice-hero h1 span {
+    display: block;
+    white-space: nowrap;
+}
+
+.hero.practice-hero .hero-subtitle {
+    margin: 16px 0 0;
+    color: #d3b58a;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 1.65vw, 24px);
+    font-weight: 400;
+    letter-spacing: .17em;
+    line-height: 1.45;
+}
+
+.hero.practice-hero .hero-description {
+    max-width: 600px;
+    margin: 24px auto 0;
+    color: #c6c4c0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 32px;
+}
+
+@media (max-width: 980px) {
+    .hero.practice-hero {
+        height: auto;
+        min-height: 400px;
+        padding: 60px 20px;
+    }
+
+    .hero.practice-hero .hero-inner {
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero.practice-hero h1 {
+        font-size: clamp(36px, 8vw, 48px);
+    }
+
+    .hero.practice-hero .hero-subtitle {
+        font-size: clamp(16px, 3.5vw, 20px);
+    }
+
+    .hero.practice-hero .hero-description {
+        font-size: 16px;
+        line-height: 28px;
+    }
+}
+
+.practice-section {
+    --paper: #f4eee5;
+    --ink: #554d45;
+    --rule: #c5bdb3;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 24px 76px;
+    font-family: "Poppins", "Century Gothic", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased
+}
+
+.practice-section * {
+    box-sizing: border-box
+}
+
+/* Optional: provide the licensed local font for a closer match. */
+@font-face {
+    font-family: Poppins;
+    src: url('assets/poppins-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap
+}
+
+.practice-heading {
+    text-align: center;
+    margin: 0 0 49px
+}
+
+.practice-heading h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 54px;
+    line-height: 64.8px;
+    font-weight: 700;
+    color: #332720;
+    margin: 0 0 10px;
+    padding: 0;
+    text-align: center;
+    text-transform: none;
+    text-decoration: none;
+    text-indent: 0;
+    letter-spacing: normal;
+    word-spacing: 0px;
+    vertical-align: baseline;
+    font-style: normal;
+    font-variant: normal;
+    font-kerning: auto;
+    font-optical-sizing: auto;
+    font-stretch: 100%;
+    font-variation-settings: normal;
+    font-feature-settings: normal;
+}
+
+.practice-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    color: #29231e
+}
+
+.practice-grid {
+    width: min(1424px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 410px minmax(0, 914px);
+    gap: 100px;
+    align-items: start
+}
+
+.portrait-column {
+    padding-top: 59px
+}
+
+.portrait-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 410/612;
+    box-shadow: 0 0 10px #0005
+}
+
+.portrait,
+.portrait-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0
+}
+
+.portrait-placeholder {
+    background: #e2d8ca;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #665b4c
+}
+
+.portrait-placeholder small {
+    font-size: 12px
+}
+
+.floating-badge {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--paper);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 12px #0004;
+    color: #443b32
+}
+
+.floating-badge svg {
+    width: 51px;
+    height: 55px;
+    stroke-width: 1
+}
+
+.badge-top {
+    right: -45px;
+    top: 28px
+}
+
+.badge-left {
+    left: -51px;
+    top: 233px
+}
+
+.badge-bottom {
+    right: 22px;
+    bottom: -31px
+}
+
+.practice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule)
+}
+
+.practice-list li {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--rule)
+}
+
+.practice-row {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    min-height: 55px;
+    padding: 10px 12px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 22px
+}
+
+.practice-icon {
+    width: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center
+}
+
+.practice-icon svg {
+    width: 29px;
+    height: 31px
+}
+
+.practice-label {
+    flex: 1;
+    min-width: 0
+}
+
+.row-arrow {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    stroke: #b7afa4;
+    stroke-width: 1.6;
+    margin-left: 15px
+}
+
+a.practice-row:hover {
+    background: #392720;
+    color: #f4eee5;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+a.practice-row:active {
+    background: #291d18;
+    color: #f4eee5;
+}
+
+a.practice-row:focus-visible {
+    outline: 2px solid #392720;
+    outline-offset: -3px
+}
+
+@media(min-width:1700px) {
+    .practice-grid {
+        transform: translateX(60px)
+    }
+}
+
+@media(max-width:1200px) {
+    .practice-grid {
+        grid-template-columns: minmax(260px, 34%) minmax(0, 1fr);
+        gap: 65px;
+        max-width: 1050px
+    }
+
+    .practice-section {
+        padding-left: 60px;
+        padding-right: 40px
+    }
+
+    .practice-row {
+        font-size: 13px;
+        gap: 12px
+    }
+
+    .floating-badge {
+        width: 65px;
+        height: 65px
+    }
+
+    .floating-badge svg {
+        width: 42px;
+        height: 45px
+    }
+
+    .badge-top {
+        right: -30px
+    }
+
+    .badge-left {
+        left: -32px;
+        top: 38%
+    }
+
+    .badge-bottom {
+        bottom: -25px
+    }
+
+    .practice-label br {
+        display: none
+    }
+}
+
+@media(max-width:760px) {
+    .practice-section {
+        padding: 28px 24px 54px
+    }
+
+    .practice-heading {
+        margin-bottom: 32px
+    }
+
+    .practice-heading h1 {
+        font-size: 28px
+    }
+
+    .practice-heading p {
+        font-size: 11px
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+        gap: 46px;
+        max-width: 540px
+    }
+
+    .portrait-column {
+        padding: 0 28px
+    }
+
+    .portrait-frame {
+        max-width: 350px;
+        margin: auto
+    }
+
+    .floating-badge {
+        width: 60px;
+        height: 60px
+    }
+
+    .floating-badge svg {
+        width: 38px;
+        height: 42px
+    }
+
+    .badge-top {
+        right: -25px;
+        top: 24px
+    }
+
+    .badge-left {
+        left: -25px
+    }
+
+    .badge-bottom {
+        right: 18px;
+        bottom: -22px
+    }
+
+    .practice-row {
+        font-size: 13px;
+        line-height: 21px;
+        min-height: 61px;
+        padding: 11px 4px;
+        gap: 13px
+    }
+
+    .row-arrow {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+        margin-left: 3px
+    }
+
+    .practice-icon {
+        width: 27px;
+        flex-basis: 27px
+    }
+
+    .practice-icon svg {
+        width: 25px;
+        height: 29px
+    }
+}
+
+/* Practice detail page styles */
+.practice-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.practice-detail h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #332720;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.practice-detail h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #332720;
+    margin: 32px 0 12px;
+    padding: 0;
+}
+
+.practice-detail p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #554d45;
+    margin: 0 0 16px;
+}
+
+.practice-detail ul {
+    margin: 0 0 20px;
+    padding-left: 24px;
+}
+
+.practice-detail li {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #554d45;
+    margin: 8px 0;
+}
+
+@media(max-width:1200px) {
+    .practice-detail h2 {
+        font-size: 24px;
+    }
+
+    .practice-detail h3 {
+        font-size: 18px;
+    }
+}
+
+@media(max-width:760px) {
+    .practice-detail h2 {
+        font-size: 22px;
+    }
+
+    .practice-detail h3 {
+        font-size: 17px;
+    }
+
+    .practice-detail p,
+    .practice-detail li {
+        font-size: 14px;
+    }
+}
+
+/* Leaders grid responsive styles */
+@media (max-width: 1200px) {
+    .leaders-grid {
+        max-width: 700px;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 45px;
+    }
+
+    .leader-wrap {
+        padding-top: 0 !important;
+    }
+
+    .leader-wrap.center {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 75%;
+        justify-self: center;
+    }
+
+    .leader-photo {
+        height: 52vw;
+        max-height: 460px;
+    }
+}
+
+@media (max-width: 760px) {
+    .leaders-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 38px;
+    }
+
+    .leader-wrap.center {
+        grid-column: auto;
+        grid-row: auto;
+        width: 100%;
+    }
+
+    .leader-photo {
+        height: 105vw;
+        max-height: 480px;
+    }
+
+    .social {
+        right: -26px;
+    }
+}

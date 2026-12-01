@@ -1,0 +1,387 @@
+/* Scoped styles; no framework or global element resets required. */
+body {
+    margin: 0;
+    background: #f4eee5 url('assets/intro-bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Font faces for hero typography */
+@font-face {
+    font-family: "Marcellus";
+    src: url("assets/fonts/marcellus-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("assets/fonts/dm-sans-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap
+}
+
+/* Hero section for our team page */
+.hero.practice-hero {
+    --hero-ink: #f4eee3;
+    --hero-gold: #b8967e;
+    position: relative;
+    height: calc(100svh - 98px);
+    min-height: 500px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero.practice-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg,
+            rgba(7, 9, 13, .7) 0%,
+            rgba(7, 9, 13, .5) 36%,
+            rgba(7, 9, 13, .1) 68%,
+            rgba(7, 9, 13, .3) 100%),
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .025) 0%,
+            transparent 22%,
+            rgba(0, 0, 0, .2) 100%);
+}
+
+.hero.practice-hero .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1320px, calc(100% - 120px));
+    height: 100%;
+    margin: 0 auto;
+    padding: clamp(54px, 7vh, 86px) 0 clamp(44px, 6vh, 72px);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.hero.practice-hero .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding-left: 0;
+}
+
+.hero.practice-hero .eyebrow {
+    position: relative;
+    margin: 0 0 20px;
+    color: var(--hero-gold);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 30px;
+    text-transform: uppercase;
+}
+
+.hero.practice-hero h1 {
+    position: relative;
+    margin: 0;
+    color: var(--hero-ink);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 5.55vw, 72px);
+    font-weight: 400;
+    line-height: 1.175;
+    letter-spacing: normal;
+}
+
+.hero.practice-hero h1 span {
+    display: block;
+    white-space: nowrap;
+}
+
+.hero.practice-hero .hero-subtitle {
+    margin: 16px 0 0;
+    color: #d3b58a;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 1.65vw, 24px);
+    font-weight: 400;
+    letter-spacing: .17em;
+    line-height: 1.45;
+}
+
+.hero.practice-hero .hero-description {
+    max-width: 600px;
+    margin: 24px auto 0;
+    color: #c6c4c0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 32px;
+}
+
+@media (max-width: 980px) {
+    .hero.practice-hero {
+        height: auto;
+        min-height: 400px;
+        padding: 60px 20px;
+    }
+
+    .hero.practice-hero .hero-inner {
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero.practice-hero h1 {
+        font-size: clamp(36px, 8vw, 48px);
+    }
+
+    .hero.practice-hero .hero-subtitle {
+        font-size: clamp(16px, 3.5vw, 20px);
+    }
+
+    .hero.practice-hero .hero-description {
+        font-size: 16px;
+        line-height: 28px;
+    }
+}
+
+/* Practice section for our team page */
+.practice-section {
+    --paper: #f4eee5;
+    --ink: #554d45;
+    --rule: #c5bdb3;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 24px 170px;
+    font-family: "Poppins", "Century Gothic", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased
+}
+
+.practice-section * {
+    box-sizing: border-box
+}
+
+/* Optional: provide the licensed local font for a closer match. */
+@font-face {
+    font-family: Poppins;
+    src: url('assets/poppins-regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap
+}
+
+.practice-heading {
+    text-align: center;
+    margin: 0 0 49px
+}
+
+.practice-heading h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 54px;
+    line-height: 64.8px;
+    font-weight: 700;
+    color: #332720;
+    margin: 0 0 10px;
+    padding: 0;
+    text-align: center;
+    text-transform: none;
+    text-decoration: none;
+    text-indent: 0;
+    letter-spacing: normal;
+    word-spacing: 0px;
+    vertical-align: baseline;
+    font-style: normal;
+    font-variant: normal;
+    font-kerning: auto;
+    font-optical-sizing: auto;
+    font-stretch: 100%;
+    font-variation-settings: normal;
+    font-feature-settings: normal;
+}
+
+.practice-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    color: #29231e
+}
+
+/* Leaders grid */
+.leaders-grid {
+    max-width: 1540px;
+    margin: 58px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 46px;
+    align-items: start;
+}
+
+.leader-wrap {
+    position: relative;
+}
+
+.leader-wrap.left {
+    padding-top: 0;
+}
+
+.leader-wrap.center {
+    padding-top: 0;
+}
+
+.leader-wrap.right {
+    padding-top: 0;
+}
+
+.leader-card {
+    background: #41465f;
+    color: #f7f6f4;
+    padding: 15px 15px 30px;
+    position: relative;
+    border-radius: 0 0 30px 0;
+}
+
+.leader-photo {
+    display: block;
+    width: 100%;
+    height: min(28.2vw, 538px);
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 19px 0 26px 0;
+    background: #d2cfc7;
+}
+
+.leader-wrap.center .leader-photo {
+    height: min(24.6vw, 469px);
+    object-position: center center;
+}
+
+.leader-info {
+    text-align: center;
+    padding-top: 21px;
+}
+
+.leader-info h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.leader-info p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.social {
+    position: absolute;
+    top: 0;
+    right: -29px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #302722;
+}
+
+.social a {
+    color: inherit;
+    width: 21px;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.social svg {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+}
+
+/* Responsive styles for leaders grid */
+@media (max-width: 1200px) {
+    .leaders-grid {
+        max-width: 700px;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 45px;
+    }
+
+    .leader-wrap {
+        padding-top: 0 !important;
+    }
+
+    .leader-wrap.center {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 75%;
+        justify-self: center;
+    }
+
+    .leader-photo {
+        height: 52vw;
+        max-height: 460px;
+    }
+}
+
+@media (max-width: 760px) {
+    .leaders-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 38px;
+    }
+
+    .leader-wrap.center {
+        grid-column: auto;
+        grid-row: auto;
+        width: 100%;
+    }
+
+    .leader-photo {
+        height: 105vw;
+        max-height: 480px;
+    }
+
+    .social {
+        right: -26px;
+    }
+}
+
+@media (max-width: 520px) {
+    .practice-heading h1 {
+        font-size: 28px;
+    }
+
+    .practice-heading p {
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 1201px) {
+    .leaders-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        gap: 30px;
+    }
+
+    .leader-wrap.left,
+    .leader-wrap.right {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        transform: none !important;
+        align-self: start;
+    }
+
+    .leader-wrap.center {
+        margin-top: 100px !important;
+        padding-top: 0 !important;
+        transform: none !important;
+        align-self: start;
+    }
+}

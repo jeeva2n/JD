@@ -1,0 +1,206 @@
+/* Page intro: shown for 0.5 seconds on every full page load. */
+.page-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: rgba(7, 9, 15, 0.82);
+    backdrop-filter: blur(18px) saturate(115%);
+    -webkit-backdrop-filter: blur(18px) saturate(115%);
+    opacity: 1;
+    transition: opacity 0.6s ease, backdrop-filter 0.6s ease, -webkit-backdrop-filter 0.6s ease;
+    will-change: opacity, backdrop-filter;
+}
+
+.page-intro::before {
+    content: "";
+    position: absolute;
+    width: min(90vw, 900px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(227, 198, 94, 0.16), transparent 62%);
+    animation: intro-glow 1.1s ease-out forwards;
+    pointer-events: none;
+}
+
+.page-intro__loader {
+    position: relative;
+    z-index: 1;
+    width: min(128px, 30vw);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+}
+
+.page-intro__image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 16px rgba(227, 198, 94, 0.3));
+    animation: intro-image 1.1s ease-in-out forwards;
+    will-change: transform, opacity;
+}
+
+.page-intro__ring {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 2px solid rgba(227, 198, 94, 0.22);
+    border-top-color: #e3c65e;
+    border-right-color: rgba(227, 198, 94, 0.7);
+    box-shadow: 0 0 24px rgba(227, 198, 94, 0.18),
+        inset 0 0 18px rgba(227, 198, 94, 0.08);
+    animation: intro-spin 0.8s linear infinite;
+    pointer-events: none;
+}
+
+.page-intro.is-leaving {
+    opacity: 0;
+    backdrop-filter: blur(0) saturate(100%);
+    -webkit-backdrop-filter: blur(0) saturate(100%);
+    pointer-events: none;
+}
+
+body.intro-active {
+    overflow: hidden;
+}
+
+@keyframes intro-image {
+    0%   { opacity: 0; transform: scale(0.92) translateY(16px); }
+    18%  { opacity: 1; transform: scale(1) translateY(0); }
+    74%  { opacity: 1; transform: scale(1.01); }
+    100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes intro-glow {
+    0%   { opacity: 0; transform: scale(0.7); }
+    30%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.18); }
+}
+
+@keyframes intro-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Draw-in effect for the hero arrow, laurel outline, and scales of justice. */
+.curved-arrow > path,
+.laurel > path:first-of-type,
+.justice-scales > path,
+.gavel > path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-path 1.1s ease-out 0.9s forwards;
+}
+
+@keyframes draw-path {
+    to { stroke-dashoffset: 0; }
+}
+
+.justice-scales {
+    position: absolute;
+    top: 104px;
+    left: 4%;
+    width: 118px;
+    height: 138px;
+    color: #b9967e55;
+    pointer-events: none;
+    z-index: 0;
+    transform-origin: 50% 8%;
+    animation: justice-float 4s ease-in-out infinite;
+}
+
+.hero-inner {
+    z-index: 1;
+}
+
+@keyframes justice-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-14px) rotate(2deg); }
+}
+
+.justice-scales__dot {
+    opacity: 0;
+    animation: intro-dot-in 0.5s ease-out 1.7s forwards;
+}
+
+@keyframes intro-dot-in {
+    to { opacity: 1; }
+}
+
+.gavel {
+    position: absolute;
+    top: 112px;
+    left: 50%;
+    margin-left: -48px;
+    width: 96px;
+    height: 96px;
+    color: #b9967e55;
+    pointer-events: none;
+    z-index: 0;
+    transform-origin: 50% 50%;
+    animation: gavel-sway 5s ease-in-out infinite;
+}
+
+@keyframes gavel-sway {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-8px) rotate(5deg); }
+}
+
+@media(max-width:1100px) {
+    .justice-scales {
+        top: 110px;
+        left: 1.5%;
+        width: 92px;
+        height: 108px;
+    }
+
+    .gavel {
+        top: 96px;
+        margin-left: -36px;
+        width: 72px;
+        height: 72px;
+    }
+}
+
+@media(max-width:700px) {
+    .justice-scales,
+    .gavel {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-intro {
+        transition-duration: 0.01ms;
+    }
+
+    .page-intro::before,
+    .page-intro__image,
+    .page-intro__ring {
+        animation: none;
+    }
+
+    .curved-arrow > path,
+    .laurel > path:first-of-type,
+    .justice-scales > path,
+    .gavel > path {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+
+    .justice-scales__dot {
+        animation: none;
+        opacity: 1;
+    }
+
+    .justice-scales,
+    .gavel {
+        animation: none;
+        transform: none;
+    }
+}
