@@ -1,14 +1,14 @@
 /* Scoped styles; no framework or global element resets required. */
 body {
     margin: 0;
-    background: #f4eee5 url('assets/intro-bg.png') no-repeat center center fixed;
+    background: #f4eee5 url('../../images/intro-bg.png') no-repeat center center fixed;
     background-size: cover;
 }
 
 /* Font faces for hero typography */
 @font-face {
     font-family: "Marcellus";
-    src: url("assets/fonts/marcellus-latin.woff2") format("woff2");
+    src: url("../../fonts/marcellus-latin.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -16,7 +16,7 @@ body {
 
 @font-face {
     font-family: "DM Sans";
-    src: url("assets/fonts/dm-sans-latin.woff2") format("woff2");
+    src: url("../../fonts/dm-sans-latin.woff2") format("woff2");
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
@@ -31,6 +31,8 @@ body {
     min-height: 500px;
     overflow: hidden;
     isolation: isolate;
+    background: #07090d url('../../images/practiceareas.jpg') no-repeat center center;
+    background-size: cover;
 }
 
 .hero.practice-hero::before {
@@ -147,6 +149,19 @@ body {
     }
 }
 
+.about-copy {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #554d45;
+}
+
+.about-copy p {
+    margin: 0 0 18px;
+}
+
 .practice-section {
     --paper: #f4eee5;
     --ink: #554d45;
@@ -166,7 +181,7 @@ body {
 /* Optional: provide the licensed local font for a closer match. */
 @font-face {
     font-family: Poppins;
-    src: url('assets/poppins-regular.woff2') format('woff2');
+    src: url('../../fonts/poppins-regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap

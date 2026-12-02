@@ -1,0 +1,839 @@
+/* Booking & Contact page — scoped styles matching the JD ASSOCIATES LLP design system.
+   Fonts, colors and hero treatment mirror practice-areas.css for visual consistency. */
+
+body {
+    margin: 0;
+    background: #f4eee5 url('../../images/intro-bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+@font-face {
+    font-family: "Marcellus";
+    src: url("../../fonts/marcellus-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("../../fonts/dm-sans-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* ============================================================
+   01. Hero
+   ============================================================ */
+.hero.contact-hero {
+    --hero-ink: #f4eee3;
+    --hero-gold: #b8967e;
+    position: relative;
+    height: calc(100svh - 98px);
+    min-height: 500px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #07090d url('../../images/get in touch.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.hero.contact-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg,
+            rgba(7, 9, 13, .78) 0%,
+            rgba(7, 9, 13, .55) 38%,
+            rgba(7, 9, 13, .15) 70%,
+            rgba(7, 9, 13, .35) 100%),
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .025) 0%,
+            transparent 22%,
+            rgba(0, 0, 0, .25) 100%);
+}
+
+.hero.contact-hero .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1320px, calc(100% - 120px));
+    height: 100%;
+    margin: 0 auto;
+    padding: clamp(54px, 7vh, 86px) 0 clamp(44px, 6vh, 72px);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.hero.contact-hero .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+}
+
+.hero.contact-hero .eyebrow {
+    margin: 0 0 20px;
+    color: var(--hero-gold);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 30px;
+    text-transform: uppercase;
+}
+
+.hero.contact-hero h1 {
+    margin: 0;
+    color: var(--hero-ink);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 5.55vw, 72px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.hero.contact-hero .hero-subtitle {
+    margin: 16px 0 0;
+    color: #d3b58a;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 1.65vw, 24px);
+    font-weight: 400;
+    letter-spacing: .17em;
+    line-height: 1.45;
+}
+
+.hero.contact-hero .hero-description {
+    max-width: 620px;
+    margin: 24px auto 0;
+    color: #c6c4c0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 32px;
+}
+
+/* ============================================================
+   Shared section shell
+   ============================================================ */
+.contact-section {
+    --paper: #f4eee5;
+    --ink: #554d45;
+    --ink-strong: #332720;
+    --gold: #b8967e;
+    --gold-deep: #a37f66;
+    --rule: #d8cfc2;
+    box-sizing: border-box;
+    padding: clamp(56px, 8vw, 104px) 24px;
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+.contact-section * {
+    box-sizing: border-box;
+}
+
+.contact-section .container {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto clamp(38px, 5vw, 60px);
+}
+
+.section-heading .eyebrow {
+    margin: 0 0 12px;
+    color: var(--gold-deep);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--ink-strong);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 3.6vw, 46px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    margin: 16px 0 0;
+    color: #6b6258;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* ============================================================
+   02. Quick contact cards
+   ============================================================ */
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 36px 22px;
+    background: #fffdf9;
+    border: 1px solid var(--rule);
+    border-radius: 16px 0 16px 0;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px rgba(51, 39, 32, .14);
+}
+
+.contact-card__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f1e6d6, #e7d7c2);
+    color: var(--gold-deep);
+}
+
+.contact-card__icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.contact-card h3 {
+    margin: 0;
+    color: var(--ink-strong);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.contact-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #6b6258;
+    word-break: break-word;
+}
+
+/* ============================================================
+   03. Appointment form
+   ============================================================ */
+.appointment-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.appointment-aside h2 {
+    margin: 0 0 18px;
+    color: var(--ink-strong);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.appointment-aside p {
+    margin: 0 0 18px;
+    color: #6b6258;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.appointment-aside .aside-list {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.appointment-aside .aside-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+}
+
+.appointment-aside .aside-list svg {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    color: var(--gold-deep);
+}
+
+.appointment-form {
+    background: #fffdf9;
+    border: 1px solid var(--rule);
+    border-radius: 18px 0 18px 0;
+    padding: clamp(28px, 4vw, 44px);
+    box-shadow: 0 14px 38px rgba(51, 39, 32, .08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field--full {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: var(--ink-strong);
+}
+
+.form-field label .req {
+    color: var(--gold-deep);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: #fbf7f0;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.form-field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 150, 126, .2);
+}
+
+.form-submit {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+    height: 54px;
+    padding: 0 34px;
+    border: none;
+    border-radius: 12px 0 12px 0;
+    background: linear-gradient(120deg, #b9967e, #a37f66);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(185, 150, 126, .4);
+    background: linear-gradient(120deg, #c8a78f, #b9967e);
+}
+
+.form-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #8a8177;
+    text-align: center;
+}
+
+/* ============================================================
+   04. Consultation services
+   ============================================================ */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 26px;
+    background: #fffdf9;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px 0 12px 0;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(51, 39, 32, .12);
+}
+
+.service-item__icon {
+    flex: 0 0 46px;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f1e6d6, #e7d7c2);
+    color: var(--gold-deep);
+}
+
+.service-item__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.service-item h3 {
+    margin: 0;
+    color: var(--ink-strong);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* ============================================================
+   05. What happens next — steps
+   ============================================================ */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    counter-reset: step;
+}
+
+.step-card {
+    position: relative;
+    padding: 40px 30px 34px;
+    text-align: center;
+    background: #fffdf9;
+    border: 1px solid var(--rule);
+    border-radius: 16px 0 16px 0;
+}
+
+.step-card__num {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b9967e, #a37f66);
+    color: #fff;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 26px;
+}
+
+.step-card h3 {
+    margin: 0 0 10px;
+    color: var(--ink-strong);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.step-card p {
+    margin: 0;
+    color: #6b6258;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   06. Visit our office
+   ============================================================ */
+.visit-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(30px, 4vw, 56px);
+    align-items: stretch;
+}
+
+.visit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.visit-block {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.visit-block__icon {
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f1e6d6, #e7d7c2);
+    color: var(--gold-deep);
+}
+
+.visit-block__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.visit-block h3 {
+    margin: 0 0 6px;
+    color: var(--ink-strong);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.visit-block p {
+    margin: 0;
+    color: #6b6258;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.visit-map {
+    min-height: 380px;
+    border: 1px solid var(--rule);
+    border-radius: 16px 0 16px 0;
+    overflow: hidden;
+    background: #e9e2d6;
+}
+
+.visit-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    border: 0;
+    display: block;
+}
+
+/* ============================================================
+   07. FAQ
+   ============================================================ */
+.faq-list {
+    width: min(880px, 100%);
+    margin: 0 auto;
+    display: grid;
+    gap: 14px;
+}
+
+.faq-item {
+    background: #fffdf9;
+    border: 1px solid var(--rule);
+    border-radius: 12px 0 12px 0;
+    overflow: hidden;
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 26px;
+    color: var(--ink-strong);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 400;
+    cursor: pointer;
+    list-style: none;
+    transition: color .2s ease;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary:hover {
+    color: var(--gold-deep);
+}
+
+.faq-item summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1e6d6;
+    color: var(--gold-deep);
+    font-size: 20px;
+    line-height: 1;
+    transition: transform .25s ease;
+}
+
+.faq-item[open] summary::after {
+    content: "–";
+    transform: rotate(180deg);
+}
+
+.faq-item__answer {
+    padding: 0 26px 22px;
+    color: #6b6258;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ============================================================
+   08. Final CTA
+   ============================================================ */
+.contact-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(70px, 9vw, 120px) 24px;
+    text-align: center;
+    background: #0e121b url('../../images/law-office-legacy.png') no-repeat center center;
+    background-size: cover;
+}
+
+.contact-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba(7, 9, 13, .82), rgba(7, 9, 13, .9));
+}
+
+.contact-cta .container {
+    position: relative;
+    z-index: 1;
+    width: min(880px, 100%);
+    margin: 0 auto;
+}
+
+.contact-cta h2 {
+    margin: 0;
+    color: #f4eee3;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.contact-cta p {
+    max-width: 620px;
+    margin: 18px auto 0;
+    color: #c6c4c0;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 34px;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 32px;
+    border-radius: 12px 0 12px 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.cta-btn--primary {
+    background: linear-gradient(120deg, #b9967e, #a37f66);
+    color: #fff;
+}
+
+.cta-btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(185, 150, 126, .4);
+    background: linear-gradient(120deg, #c8a78f, #b9967e);
+}
+
+.cta-btn--ghost {
+    background: transparent;
+    color: #e3c65e;
+    border: 1px solid rgba(227, 198, 94, .6);
+}
+
+.cta-btn--ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(227, 198, 94, .12);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1080px) {
+    .contact-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .appointment-wrap,
+    .visit-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .hero.contact-hero {
+        height: auto;
+        min-height: 420px;
+        padding: 60px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-cards,
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cta-btn {
+        justify-content: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* ============================================================
+   Site footer
+   ============================================================ */
+.site-footer {
+    background: linear-gradient(110deg, #0e121b, #171a20 65%, #28292a);
+    border-top: 1px solid rgba(185, 150, 126, 0.35);
+    color: #c6c4c0;
+    font-family: "DM Sans", Arial, sans-serif;
+    padding: clamp(48px, 6vw, 72px) 24px 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.site-footer * {
+    box-sizing: border-box;
+}
+
+.site-footer .container {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(28px, 4vw, 56px);
+    padding-bottom: clamp(36px, 5vw, 56px);
+}
+
+.footer-grid h4 {
+    margin: 0 0 16px;
+    color: #e3c65e;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: .3px;
+}
+
+.footer-grid p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #b8b4ae;
+}
+
+.footer-grid a {
+    color: #d3b58a;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.footer-grid a:hover {
+    color: #e3c65e;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(185, 150, 126, 0.22);
+    font-size: 13px;
+    color: #8a8177;
+}
+
+@media (max-width: 760px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}

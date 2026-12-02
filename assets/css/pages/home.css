@@ -107,7 +107,7 @@ input:focus-visible {
 /* HERO TYPEFACES — local copies of the reference site's exact fonts. */
 @font-face {
     font-family: "Marcellus";
-    src: url("assets/fonts/marcellus-latin.woff2") format("woff2");
+    src: url("../../fonts/marcellus-latin.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -115,7 +115,7 @@ input:focus-visible {
 
 @font-face {
     font-family: "DM Sans";
-    src: url("assets/fonts/dm-sans-latin.woff2") format("woff2");
+    src: url("../../fonts/dm-sans-latin.woff2") format("woff2");
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
@@ -1252,6 +1252,199 @@ dialog a {
     margin: 0;
 }
 
+/* EXPERTISE PREVIEW SECTION */
+.expertise-preview {
+    padding: clamp(60px, 8vh, 100px) 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(185, 150, 126, 0.03) 50%, transparent 100%);
+}
+
+.expertise-preview-inner {
+    width: min(1320px, calc(100% - 80px));
+    margin: 0 auto;
+}
+
+.expertise-preview-header {
+    text-align: center;
+    margin-bottom: clamp(40px, 5vh, 60px);
+}
+
+.expertise-preview-header h2 {
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #f4eee3;
+    margin: 0 0 12px;
+}
+
+.expertise-preview-header p {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    color: #b9967e;
+    margin: 0 0 24px;
+}
+
+.expertise-preview-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #e3c65e;
+    text-decoration: none;
+    transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.expertise-preview-link:hover {
+    color: #fff;
+    gap: 14px;
+}
+
+.expertise-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.expertise-preview-card {
+    background: rgba(185, 150, 126, 0.05);
+    border: 1px solid rgba(185, 150, 126, 0.15);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.expertise-preview-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(227, 198, 94, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.expertise-preview-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b9967e;
+}
+
+.expertise-preview-card h3 {
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #f4eee3;
+    margin: 0 0 8px;
+}
+
+.expertise-preview-card p {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    color: #b9967e;
+    margin: 0;
+}
+
+/* ABOUT PREVIEW SECTION */
+.about-preview {
+    padding: clamp(60px, 8vh, 100px) 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(185, 150, 126, 0.04) 50%, transparent 100%);
+}
+
+.about-preview-inner {
+    width: min(1320px, calc(100% - 80px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+}
+
+.about-preview-eyebrow {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #b9967e;
+    margin: 0 0 14px;
+}
+
+.about-preview-copy h2 {
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3.4vw, 44px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #f4eee3;
+    margin: 0 0 18px;
+}
+
+.about-preview-copy p {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #c6c4c0;
+    margin: 0 0 26px;
+}
+
+.about-preview-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #e3c65e;
+    text-decoration: none;
+    transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.about-preview-link:hover {
+    color: #fff;
+    gap: 14px;
+}
+
+.about-preview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.about-preview-stat {
+    background: rgba(185, 150, 126, 0.05);
+    border: 1px solid rgba(185, 150, 126, 0.15);
+    border-radius: 16px;
+    padding: 28px 16px;
+    text-align: center;
+}
+
+.about-preview-stat-num {
+    display: block;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3vw, 40px);
+    color: #e3c65e;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.about-preview-stat-label {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 13px;
+    color: #b9967e;
+}
+
+@media (max-width: 900px) {
+    .about-preview-inner {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* TEAM PREVIEW SECTION */
 .team-preview {
     padding: clamp(60px, 8vh, 100px) 0;
@@ -1369,6 +1562,7 @@ dialog a {
 @media (max-width: 1024px) {
 
     .practice-preview-grid,
+    .expertise-preview-grid,
     .team-preview-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1381,6 +1575,7 @@ dialog a {
 @media (max-width: 768px) {
 
     .practice-preview-grid,
+    .expertise-preview-grid,
     .team-preview-grid {
         grid-template-columns: 1fr;
     }
@@ -1437,5 +1632,676 @@ dialog a {
 
     .split-button:active {
         transform: none;
+    }
+}
+
+/* HOMEPAGE LEGAL MOTIFS
+   Thin-line, low-opacity legal objects used as background decoration on the
+   homepage only. They live in empty section bands, beside centered headers
+   and in the unused lower-left hero corner — never behind copy, links or
+   imagery. All motifs are non-interactive and paint below section content. */
+.legal-motif {
+    --motif-size: 80px;
+    --motif-opacity: .16;
+    --motif-rotate: 0deg;
+    --motif-delay: -4s;
+    --motif-duration: 14s;
+    --motif-drift-x: 0px;
+    --motif-drift-y: -12px;
+    --motif-sway: 1.6deg;
+    position: absolute;
+    z-index: -1;
+    display: block;
+    width: var(--motif-size);
+    color: #d8bc8f;
+    opacity: var(--motif-opacity);
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .38));
+    pointer-events: none;
+    user-select: none;
+    transform: rotate(var(--motif-rotate));
+    animation: home-motif-drift var(--motif-duration) ease-in-out var(--motif-delay) infinite alternate;
+}
+
+.legal-motif svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+/* Sections become their own paint context so the motifs can sit above the
+   section background but safely below every piece of real content. */
+.hero,
+.about-preview,
+.practice-preview,
+.expertise-preview,
+.team-preview {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero>.legal-motif {
+    z-index: 0;
+}
+
+/* HERO — fountain pen in the empty lower-left corner, clear of the CTA stack. */
+.hero>.legal-motif--pen {
+    left: clamp(16px, 2.4vw, 46px);
+    bottom: clamp(14px, 2.6vh, 32px);
+    --motif-size: clamp(62px, 6vw, 92px);
+    --motif-opacity: .18;
+    --motif-rotate: -9deg;
+    --motif-delay: -7s;
+    --motif-duration: 12s;
+    --motif-drift-x: 2px;
+    --motif-drift-y: -16px;
+    --motif-sway: -2deg;
+}
+
+/* ABOUT — the book stack floats in the empty column gap; the folder sits in
+   the vertical top padding. */
+.about-preview-inner {
+    position: relative;
+}
+
+.about-preview .legal-motif--books {
+    top: calc(50% - 24px);
+    left: calc(54.25% - 24px);
+    --motif-size: 48px;
+    --motif-opacity: .15;
+    --motif-rotate: -4deg;
+    --motif-delay: -3s;
+    --motif-duration: 16s;
+    --motif-drift-x: 0px;
+    --motif-drift-y: -9px;
+    --motif-sway: -1.4deg;
+}
+
+.about-preview>.legal-motif--folder {
+    top: 8px;
+    right: clamp(14px, 2.2vw, 42px);
+    --motif-size: 44px;
+    --motif-opacity: .13;
+    --motif-rotate: 5deg;
+    --motif-delay: -11s;
+    --motif-duration: 14s;
+    --motif-drift-x: -2px;
+    --motif-drift-y: -12px;
+    --motif-sway: 2deg;
+}
+
+/* PRACTICE — briefcase and laptop flank the centered header; diary rests in
+   the bottom padding so it never touches the card grid. */
+.practice-preview>.legal-motif--briefcase {
+    top: clamp(72px, 9vh, 108px);
+    left: max(18px, calc(50% - 600px));
+    --motif-size: 82px;
+    --motif-opacity: .15;
+    --motif-rotate: -5deg;
+    --motif-delay: -6s;
+    --motif-duration: 13s;
+    --motif-drift-x: 3px;
+    --motif-drift-y: -16px;
+    --motif-sway: 2deg;
+}
+
+.practice-preview>.legal-motif--laptop {
+    top: clamp(96px, 12vh, 140px);
+    right: max(18px, calc(50% - 600px));
+    --motif-size: 64px;
+    --motif-opacity: .13;
+    --motif-rotate: 4deg;
+    --motif-delay: -14s;
+    --motif-duration: 17s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -11px;
+    --motif-sway: -2deg;
+}
+
+.practice-preview>.legal-motif--diary {
+    left: max(18px, calc(50% - 600px));
+    bottom: 8px;
+    --motif-size: 46px;
+    --motif-opacity: .12;
+    --motif-rotate: -3deg;
+    --motif-delay: -9s;
+    --motif-duration: 15s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -6px;
+    --motif-sway: 1.4deg;
+}
+
+/* EXPERTISE — advocate gown and Constitution flank the header. */
+.expertise-preview>.legal-motif--gown {
+    top: clamp(72px, 9vh, 108px);
+    left: max(18px, calc(50% - 600px));
+    --motif-size: 80px;
+    --motif-opacity: .15;
+    --motif-rotate: 3deg;
+    --motif-delay: -5s;
+    --motif-duration: 11s;
+    --motif-drift-x: 3px;
+    --motif-drift-y: -16px;
+    --motif-sway: 2.2deg;
+}
+
+.expertise-preview>.legal-motif--constitution {
+    top: clamp(96px, 12vh, 140px);
+    right: max(18px, calc(50% - 600px));
+    --motif-size: 66px;
+    --motif-opacity: .13;
+    --motif-rotate: -4deg;
+    --motif-delay: -16s;
+    --motif-duration: 16s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -11px;
+    --motif-sway: -2deg;
+}
+
+/* TEAM — coat and stamp flank the header, recorder sits in the bottom band. */
+.team-preview>.legal-motif--coat {
+    top: clamp(72px, 9vh, 108px);
+    left: max(18px, calc(50% - 600px));
+    --motif-size: 82px;
+    --motif-opacity: .14;
+    --motif-rotate: 4deg;
+    --motif-delay: -8s;
+    --motif-duration: 14s;
+    --motif-drift-x: 3px;
+    --motif-drift-y: -15px;
+    --motif-sway: 2deg;
+}
+
+.team-preview>.legal-motif--stamp {
+    top: clamp(96px, 12vh, 140px);
+    right: max(18px, calc(50% - 600px));
+    --motif-size: 64px;
+    --motif-opacity: .13;
+    --motif-rotate: -4deg;
+    --motif-delay: -13s;
+    --motif-duration: 12s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -11px;
+    --motif-sway: -1.8deg;
+}
+
+.team-preview>.legal-motif--recorder {
+    right: max(18px, calc(50% - 600px));
+    bottom: 8px;
+    --motif-size: 46px;
+    --motif-opacity: .12;
+    --motif-rotate: 3deg;
+    --motif-delay: -20s;
+    --motif-duration: 18s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -6px;
+    --motif-sway: 1.5deg;
+}
+
+/* CONTACT — folder and stamp rest in the empty top corners of the dark
+   contact band; the recorder sits in the lower-left padding, below the
+   contact cards and clear of the CTA panel. */
+.contact-preview>.legal-motif--folder {
+    top: clamp(10px, 1.6vh, 20px);
+    left: clamp(14px, 2.4vw, 46px);
+    --motif-size: 56px;
+    --motif-opacity: .14;
+    --motif-rotate: 5deg;
+    --motif-delay: -11s;
+    --motif-duration: 14s;
+    --motif-drift-x: -2px;
+    --motif-drift-y: -12px;
+    --motif-sway: 2deg;
+}
+
+.contact-preview>.legal-motif--stamp {
+    top: clamp(12px, 1.8vh, 24px);
+    right: clamp(14px, 2.4vw, 46px);
+    --motif-size: 52px;
+    --motif-opacity: .13;
+    --motif-rotate: -4deg;
+    --motif-delay: -13s;
+    --motif-duration: 12s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -11px;
+    --motif-sway: -1.8deg;
+}
+
+.contact-preview>.legal-motif--recorder {
+    left: clamp(14px, 2.4vw, 46px);
+    bottom: clamp(12px, 1.8vh, 24px);
+    --motif-size: 46px;
+    --motif-opacity: .12;
+    --motif-rotate: 3deg;
+    --motif-delay: -20s;
+    --motif-duration: 18s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -6px;
+    --motif-sway: 1.5deg;
+}
+
+@keyframes home-motif-drift {
+    from {
+        opacity: var(--motif-opacity);
+        transform: translate3d(0, 0, 0) rotate(var(--motif-rotate));
+    }
+
+    50% {
+        opacity: calc(var(--motif-opacity) + .045);
+    }
+
+    to {
+        opacity: calc(var(--motif-opacity) + .015);
+        transform: translate3d(var(--motif-drift-x), var(--motif-drift-y), 0) rotate(calc(var(--motif-rotate) + var(--motif-sway)));
+    }
+}
+
+/* Smaller footprints on compact desktop / large tablet. */
+@media (max-width: 1200px) {
+
+    .practice-preview>.legal-motif--briefcase,
+    .expertise-preview>.legal-motif--gown,
+    .team-preview>.legal-motif--coat {
+        --motif-size: 64px;
+        --motif-opacity: .12;
+    }
+
+    .practice-preview>.legal-motif--laptop,
+    .expertise-preview>.legal-motif--constitution,
+    .team-preview>.legal-motif--stamp {
+        --motif-size: 52px;
+        --motif-opacity: .11;
+    }
+
+    .about-preview .legal-motif--books {
+        top: calc(50% - 22px);
+        left: calc(54.25% - 22px);
+        --motif-size: 44px;
+    }
+
+    .contact-preview>.legal-motif--folder {
+        --motif-size: 46px;
+        --motif-opacity: .12;
+    }
+
+    .contact-preview>.legal-motif--stamp {
+        --motif-size: 44px;
+        --motif-opacity: .11;
+    }
+
+    .contact-preview>.legal-motif--recorder {
+        --motif-size: 40px;
+        --motif-opacity: .11;
+    }
+}
+
+/* The stacked hero has no reliable empty corner for the pen. */
+@media (max-width: 980px) {
+    .hero>.legal-motif--pen {
+        display: none;
+    }
+}
+
+/* Tablets and phones: content owns the space, so remove the decoration. */
+@media (max-width: 900px) {
+    .legal-motif {
+        display: none;
+    }
+}
+
+/* Decorations never animate for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    .legal-motif {
+        animation: none;
+        opacity: var(--motif-opacity);
+        transform: rotate(var(--motif-rotate));
+    }
+}
+
+/* ============================================================
+   SOCIAL DOCK — Floating vertical bar with WhatsApp, Facebook,
+   Instagram, LinkedIn and Map location. Matches the dark + gold
+   theme used across the site (#0d111a bg, #e3c65e gold accents).
+   ============================================================ */
+.social-dock {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: linear-gradient(180deg, #0e121b 0%, #171a20 100%);
+    border: 1px solid rgba(227, 198, 94, 0.25);
+    border-right: 0;
+    border-radius: 12px 0 0 12px;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.45);
+    overflow: visible;
+}
+
+.social-dock__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: #d8bc8f;
+    transition: color 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+}
+
+.social-dock__link+.social-dock__link {
+    border-top: 1px solid rgba(227, 198, 94, 0.12);
+}
+
+.social-dock__link svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.social-dock__link:hover {
+    color: #0d111a;
+    background: #e3c65e;
+}
+
+.social-dock__link:hover svg {
+    transform: scale(1.15);
+}
+
+/* Brand-specific hover colors */
+.social-dock__whatsapp:hover {
+    background: #25d366;
+    color: #fff;
+}
+
+.social-dock__facebook:hover {
+    background: #1877f2;
+    color: #fff;
+}
+
+.social-dock__instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+}
+
+.social-dock__linkedin:hover {
+    background: #0a66c2;
+    color: #fff;
+}
+
+.social-dock__map:hover {
+    background: #ea4335;
+    color: #fff;
+}
+
+/* Tooltip label that slides out on hover */
+.social-dock__tooltip {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%) translateX(8px);
+    white-space: nowrap;
+    background: #0e121b;
+    color: #e3c65e;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(227, 198, 94, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.social-dock__link:hover .social-dock__tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Responsive: shrink on tablet, hide tooltips on mobile */
+@media (max-width: 1024px) {
+    .social-dock__link {
+        width: 46px;
+        height: 46px;
+    }
+
+    .social-dock__link svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .social-dock__tooltip {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .social-dock {
+        top: auto;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        transform: none;
+        flex-direction: row;
+        justify-content: center;
+        border-radius: 12px 12px 0 0;
+        border-right: 1px solid rgba(227, 198, 94, 0.25);
+        border-bottom: 0;
+    }
+
+    .social-dock__link {
+        width: 20%;
+        height: 48px;
+    }
+
+    .social-dock__link+.social-dock__link {
+        border-top: 0;
+        border-left: 1px solid rgba(227, 198, 94, 0.12);
+    }
+}
+
+/* ============================================================
+   CONTACT PREVIEW SECTION — Phone, Email, Address cards + CTA
+   Matches the dark + gold theme (#0d111a bg, #e3c65e gold).
+   ============================================================ */
+.contact-preview {
+    position: relative;
+    isolation: isolate;
+    padding: 100px 24px;
+    background: linear-gradient(180deg, #0d111a 0%, #11151f 100%);
+    border-top: 1px solid rgba(227, 198, 94, 0.12);
+}
+
+.contact-preview-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-preview-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.contact-preview-eyebrow {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b9967e;
+    margin: 0 0 12px;
+}
+
+.contact-preview-header h2 {
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    color: #f4eee3;
+    margin: 0 0 12px;
+}
+
+.contact-preview-header>p:last-child {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 16px;
+    color: #c6c4c0;
+    margin: 0;
+}
+
+.contact-preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-preview-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-preview-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    background: #1a1d23;
+    border: 1px solid rgba(185, 150, 126, 0.15);
+    border-radius: 14px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.contact-preview-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(227, 198, 94, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.contact-preview-icon {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(227, 198, 94, 0.12), rgba(185, 150, 126, 0.08));
+    border: 1px solid rgba(227, 198, 94, 0.2);
+    color: #e3c65e;
+}
+
+.contact-preview-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.contact-preview-card-body h3 {
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #f4eee3;
+    margin: 0 0 4px;
+}
+
+.contact-preview-card-body p {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    color: #b9967e;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.contact-preview-cta {
+    padding: 40px;
+    background: linear-gradient(135deg, #1a1d23 0%, #15181f 100%);
+    border: 1px solid rgba(227, 198, 94, 0.2);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.contact-preview-cta>p {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 16px;
+    color: #c6c4c0;
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+.contact-preview-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #e3c65e 0%, #b9967e 100%);
+    color: #0d111a;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 16px rgba(227, 198, 94, 0.25);
+}
+
+.contact-preview-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(227, 198, 94, 0.4);
+}
+
+.contact-preview-button svg {
+    transition: transform 0.3s ease;
+}
+
+.contact-preview-button:hover svg {
+    transform: translateX(4px);
+}
+
+/* Contact section responsive */
+@media (max-width: 900px) {
+    .contact-preview-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .contact-preview {
+        padding: 70px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-preview-card {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .contact-preview-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .contact-preview-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .contact-preview-cta {
+        padding: 28px 20px;
     }
 }

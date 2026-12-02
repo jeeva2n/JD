@@ -1,0 +1,245 @@
+/* ============================================================
+   LEGAL MOTIFS — shared interior-page decoration
+   Thin-line, low-opacity legal objects used as subtle background
+   decoration on the Booking & Contact and Our Team pages. They sit in
+   empty section padding / lower bands only — never behind copy, links,
+   buttons, cards or portraits. All motifs are non-interactive and paint
+   below section content.
+   ============================================================ */
+
+.legal-motif {
+    --motif-size: 58px;
+    --motif-opacity: .13;
+    --motif-rotate: 0deg;
+    --motif-delay: -4s;
+    --motif-duration: 14s;
+    --motif-drift-x: 0px;
+    --motif-drift-y: -12px;
+    --motif-sway: 1.6deg;
+    position: absolute;
+    z-index: -1;
+    display: block;
+    width: var(--motif-size);
+    color: #b08a63;
+    opacity: var(--motif-opacity);
+    filter: drop-shadow(0 6px 12px rgba(51, 39, 32, .10));
+    pointer-events: none;
+    user-select: none;
+    transform: rotate(var(--motif-rotate));
+    animation: legal-motif-drift var(--motif-duration) ease-in-out var(--motif-delay) infinite alternate;
+}
+
+.legal-motif svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+/* Sections become their own paint context so the motifs can sit above the
+   page background but safely below every piece of real content. */
+.contact-section,
+.contact-cta,
+.practice-section {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Corner anchors used by the interior pages. */
+.legal-motif--corner-left {
+    top: clamp(6px, 1vw, 16px);
+    left: clamp(8px, 1.6vw, 38px);
+}
+
+.legal-motif--corner-right {
+    top: clamp(6px, 1vw, 16px);
+    right: clamp(8px, 1.6vw, 38px);
+}
+
+/* Per-object size, tilt and motion so the set feels hand-placed. */
+.legal-motif--books {
+    --motif-size: 62px;
+    --motif-rotate: 4deg;
+    --motif-delay: -5s;
+    --motif-duration: 15s;
+    --motif-drift-x: -2px;
+    --motif-drift-y: -12px;
+    --motif-sway: 1.8deg;
+}
+
+.legal-motif--diary {
+    --motif-size: 46px;
+    --motif-rotate: 3deg;
+    --motif-delay: -9s;
+    --motif-duration: 15s;
+    --motif-drift-x: -2px;
+    --motif-drift-y: -8px;
+    --motif-sway: 1.5deg;
+}
+
+.legal-motif--briefcase {
+    --motif-size: 58px;
+    --motif-rotate: -5deg;
+    --motif-delay: -6s;
+    --motif-duration: 13s;
+    --motif-drift-x: 3px;
+    --motif-drift-y: -14px;
+    --motif-sway: 2deg;
+}
+
+.legal-motif--constitution {
+    --motif-size: 54px;
+    --motif-rotate: -4deg;
+    --motif-delay: -16s;
+    --motif-duration: 16s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -11px;
+    --motif-sway: -2deg;
+}
+
+.legal-motif--gown {
+    --motif-size: 56px;
+    --motif-rotate: 3deg;
+    --motif-delay: -5s;
+    --motif-duration: 11s;
+    --motif-drift-x: 3px;
+    --motif-drift-y: -16px;
+    --motif-sway: 2.2deg;
+}
+
+.legal-motif--coat {
+    --motif-size: 60px;
+    --motif-rotate: 4deg;
+    --motif-delay: -8s;
+    --motif-duration: 14s;
+    --motif-drift-x: 3px;
+    --motif-drift-y: -15px;
+    --motif-sway: 2deg;
+}
+
+.legal-motif--stamp {
+    --motif-size: 52px;
+    --motif-rotate: -4deg;
+    --motif-delay: -13s;
+    --motif-duration: 12s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -11px;
+    --motif-sway: -1.8deg;
+}
+
+.legal-motif--recorder {
+    --motif-size: 46px;
+    --motif-rotate: 3deg;
+    --motif-delay: -20s;
+    --motif-duration: 18s;
+    --motif-drift-x: -3px;
+    --motif-drift-y: -6px;
+    --motif-sway: 1.5deg;
+}
+
+/* ------------------------------------------------------------------
+   Booking & Contact page
+   Motifs sit inside the generous top padding band of each light
+   section, outside the centred heading. The dark final CTA keeps its
+   motifs above the gradient overlay but below the copy.
+   ------------------------------------------------------------------ */
+.contact-cta .legal-motif {
+    z-index: 0;
+    color: #d8bc8f;
+    --motif-opacity: .16;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .38));
+}
+
+/* ------------------------------------------------------------------
+   Our Team page
+   The practice section ends in a tall empty band, so the motifs live
+   there; one extra motif flanks the short centred heading.
+   ------------------------------------------------------------------ */
+.practice-section>.legal-motif--gown {
+    --motif-size: 52px;
+}
+
+.practice-section>.legal-motif--coat {
+    bottom: clamp(20px, 4vh, 46px);
+    left: clamp(12px, 3vw, 56px);
+    --motif-size: 64px;
+}
+
+.practice-section>.legal-motif--stamp {
+    bottom: clamp(26px, 4.4vh, 52px);
+    right: clamp(12px, 3vw, 56px);
+    --motif-size: 56px;
+}
+
+@keyframes legal-motif-drift {
+    from {
+        opacity: var(--motif-opacity);
+        transform: translate3d(0, 0, 0) rotate(var(--motif-rotate));
+    }
+
+    50% {
+        opacity: calc(var(--motif-opacity) + .045);
+    }
+
+    to {
+        opacity: calc(var(--motif-opacity) + .015);
+        transform: translate3d(var(--motif-drift-x), var(--motif-drift-y), 0) rotate(calc(var(--motif-rotate) + var(--motif-sway)));
+    }
+}
+
+/* Smaller footprints on compact desktop / large tablet. */
+@media (max-width: 1200px) {
+    .legal-motif {
+        --motif-size: 46px;
+        --motif-opacity: .11;
+    }
+
+    .legal-motif--books {
+        --motif-size: 52px;
+    }
+
+    .legal-motif--briefcase {
+        --motif-size: 50px;
+    }
+
+    .legal-motif--coat {
+        --motif-size: 54px;
+    }
+
+    .legal-motif--stamp {
+        --motif-size: 46px;
+    }
+
+    .practice-section>.legal-motif--gown {
+        --motif-size: 44px;
+    }
+
+    .practice-section>.legal-motif--coat {
+        --motif-size: 52px;
+    }
+
+    .practice-section>.legal-motif--stamp {
+        --motif-size: 46px;
+    }
+}
+
+/* Tablets and phones: content owns the space, so remove the decoration. */
+@media (max-width: 900px) {
+    .legal-motif {
+        display: none;
+    }
+}
+
+/* Decorations never animate for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    .legal-motif {
+        animation: none;
+        opacity: var(--motif-opacity);
+        transform: rotate(var(--motif-rotate));
+    }
+}

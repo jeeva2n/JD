@@ -4,8 +4,9 @@
     <div class="container">
         <div class="footer-grid">
             <div>
-                <h4>JD Law Associates</h4>
-                <p>Practical legal counsel for individuals and businesses. Honest advice, clear communication, and results you can rely on.</p>
+                <h4><?= SITE_NAME ?></h4>
+                <p>Practical legal counsel for individuals and businesses. Honest advice, clear communication, and
+                    results you can rely on.</p>
             </div>
             <div>
                 <h4>Contact</h4>
@@ -21,8 +22,9 @@
                 <p>
                     <a href="index.php">Home</a><br>
                     <a href="practice-areas.php">Practice Areas</a><br>
+                    <a href="expertise.php">Our Expertise</a><br>
                     <a href="about.php">About</a><br>
-                    <a href="contact.php">Contact</a>
+                    <a href="contact.php">Book & Contact</a>
                 </p>
             </div>
         </div>
@@ -33,6 +35,6 @@
     </div>
 </footer>
 
-<script src="assets/js/cursor.js" defer></script>
 </body>
+
 </html>

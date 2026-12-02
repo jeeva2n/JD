@@ -2,9 +2,9 @@
 // JD ASSOCIATES LLP - Our Team page
 // Replace these image paths with the actual portrait files in your project.
 $leaders = [
-    ["name" => "MAHESH AGARWAL", "role" => "PARTNER", "image" => "assets/mahesh-agarwal.jpg", "linkedin" => true, "email" => true, "position" => "left"],
-    ["name" => "E.C. AGRAWALA", "role" => "FOUNDING PARTNER", "image" => "assets/ec-agrawala.jpg", "linkedin" => false, "email" => true, "position" => "center"],
-    ["name" => "LEADER NAME", "role" => "PARTNER", "image" => "assets/leader-3.jpg", "linkedin" => true, "email" => true, "position" => "right"],
+    ["name" => "MAHESH AGARWAL", "role" => "PARTNER", "image" => "assets/images/mahesh-agarwal.jpg", "linkedin" => true, "email" => true, "position" => "left"],
+    ["name" => "E.C. AGRAWALA", "role" => "FOUNDING PARTNER", "image" => "assets/images/ec-agrawala.jpg", "linkedin" => false, "email" => true, "position" => "center"],
+    ["name" => "LEADER NAME", "role" => "PARTNER", "image" => "assets/images/leader-3.jpg", "linkedin" => true, "email" => true, "position" => "right"],
 ];
 
 $pageTitle = 'Our Team | JD ASSOCIATES LLP';
@@ -32,15 +32,18 @@ function icon($name)
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
     <meta name="description" content="<?= htmlspecialchars($metaDesc) ?>">
-    <link rel="stylesheet" href="our-team.css">
-    <link rel="preload" as="image" href="assets/intro-bg.png" fetchpriority="high">
+    <link rel="stylesheet" href="assets/css/pages/our-team.css">
+    <link rel="stylesheet" href="assets/css/components/legal-motifs.css">
+    <link rel="preload" as="image" href="assets/images/our-team.jpg" fetchpriority="high">
 </head>
 
 <body>
-    <section class="hero practice-hero" aria-labelledby="team-title">
+    <?php require __DIR__ . '/includes/nav.php'; ?>
+    <section class="hero practice-hero" aria-labelledby="team-title"
+        style="background-image: url('assets/images/our-team.jpg');">
         <div class="hero-inner">
             <div class="hero-copy">
-                <p class="eyebrow">OUR TEAM</p>
+                <!-- <p class="eyebrow">OUR TEAM</p> -->
                 <h1 id="team-title">Our Team</h1>
                 <p class="hero-subtitle">Leading with Purpose</p>
                 <p class="hero-description">Meet the experienced partners and legal professionals driving our firm's
@@ -49,6 +52,34 @@ function icon($name)
         </div>
     </section>
     <section class="practice-section" aria-labelledby="team-title">
+        <span class="legal-motif legal-motif--gown legal-motif--corner-left" aria-hidden="true">
+            <svg viewBox="0 0 80 80" focusable="false" role="presentation">
+                <path d="M31 12l9 6 9-6 8 8-5 8-3-1v30l9 11H21l9-11V27l-3 1-5-8z" />
+                <path d="M35 17l5 8 5-8" />
+                <path d="M36 20h3v11h-3zM42 20h3v11h-3z" />
+                <path d="M27 42l-7 15M40 46v22M53 42l7 15" />
+                <path d="M32 34l-4 8M48 34l4 8" />
+            </svg>
+        </span>
+        <span class="legal-motif legal-motif--coat" aria-hidden="true">
+            <svg viewBox="0 0 80 80" focusable="false" role="presentation">
+                <path d="M40 4v8a4 4 0 1 1-4 4" />
+                <path d="M40 12L22 24M40 12l18 12" />
+                <path d="M22 24l-7 12 10 6v26h30V42l10-6-7-12-14 8h-8z" />
+                <path d="M32 24l8 12 8-12" />
+                <path d="M40 36v32M36 40l-3 20M44 40l3 20" />
+                <circle cx="40" cy="48" r="1.5" />
+            </svg>
+        </span>
+        <span class="legal-motif legal-motif--stamp" aria-hidden="true">
+            <svg viewBox="0 0 80 80" focusable="false" role="presentation">
+                <path d="M35 10h10v16H35z" />
+                <path d="M31 26h18l5 18H26z" />
+                <path d="M22 44h36v14H22z" />
+                <path d="M30 58v8M50 58v8" />
+                <ellipse cx="40" cy="70" rx="9" ry="4" />
+            </svg>
+        </span>
         <header class="practice-heading">
             <h1>Our Team</h1>
             <p>Leading with Purpose</p>

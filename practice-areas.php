@@ -1,6 +1,6 @@
 <?php
 // Use your own authorized portrait. Never use a screenshot containing interface text.
-$portrait = 'assets/portrait.jpg';
+$portrait = 'assets/images/portrait.jpg';
 $areas = [
     ['Arbitration - Arbitration Law, ICA, Domestic Arbitrations', 'arbitration', 'people'],
     ['Commercial Litigation - Civil Law', 'commercial-litigation', 'scales'],
@@ -62,15 +62,16 @@ function icon($name)
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Our Practice Areas | JD ASSOCIATES LLP</title>
-    <link rel="stylesheet" href="practice-areas.css">
-    <link rel="preload" as="image" href="assets/intro-bg.png" fetchpriority="high">
+    <link rel="stylesheet" href="assets/css/pages/practice-areas.css">
+    <link rel="preload" as="image" href="assets/images/practiceareas.jpg" fetchpriority="high">
 </head>
 
 <body>
+    <?php require __DIR__ . '/includes/nav.php'; ?>
     <section class="hero practice-hero" aria-labelledby="practice-title">
         <div class="hero-inner">
             <div class="hero-copy">
-                <p class="eyebrow">OUR PRACTICE AREAS</p>
+                <!-- <p class="eyebrow">OUR PRACTICE AREAS</p> -->
                 <h1 id="practice-title">Our Practice Areas</h1>
                 <p class="hero-subtitle">Expert Legal Solutions</p>
                 <p class="hero-description">Our experienced team offers expert legal solutions across diverse fields of
@@ -89,7 +90,7 @@ function icon($name)
                     <?php if (is_file(__DIR__ . '/' . $portrait)): ?><img class="portrait" src="<?= h($portrait) ?>"
                             alt="JD ASSOCIATES LLP legal professional" width="410" height="612"><?php else: ?>
                         <div class="portrait-placeholder"><span>Add your authorized
-                                portrait<br><small>assets/portrait.jpg</small></span></div><?php endif; ?>
+                                portrait<br><small>assets/images/portrait.jpg</small></span></div><?php endif; ?>
                     <span class="floating-badge badge-top"><?= icon('scales') ?></span>
                     <span class="floating-badge badge-left"><?= icon('document') ?></span>
                     <span class="floating-badge badge-bottom"><?= icon('gavel') ?></span>
