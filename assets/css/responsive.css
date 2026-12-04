@@ -1,0 +1,1611 @@
+/* ============================================================
+   JD ASSOCIATES LLP — Unified Responsive Stylesheet
+   Mobile-first responsive design for all pages.
+   Breakpoints:
+     Mobile small: 320px–375px
+     Mobile standard: 376px–430px
+     Large mobile: 431px–767px
+     Tablet: 768px–1023px
+     Laptop: 1024px–1439px
+     Desktop: 1440px+
+   ============================================================ */
+
+/* ── Base: prevent horizontal overflow on all viewports ── */
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* ── Mobile: fix background-attachment: fixed which breaks on iOS/Android ── */
+@media (max-width: 767px) {
+
+    body[style*="background-attachment: fixed"],
+    .hero[style*="background-attachment: fixed"],
+    .section[style*="background-attachment: fixed"] {
+        background-attachment: scroll !important;
+    }
+}
+
+/* ── Global: ensure images never overflow their containers ── */
+img,
+svg,
+video,
+iframe,
+object,
+embed {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ── Global: ensure buttons and interactive elements have adequate touch targets ── */
+button,
+a[role="button"],
+input[type="button"],
+input[type="submit"],
+.jdnav__cta,
+.split-button,
+.cta-btn,
+.contact-preview-button,
+.form-submit,
+.social-dock__link {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* ── Global: ensure form inputs are full-width on mobile ── */
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+/* ── Global: ensure text is readable without zooming ── */
+p,
+li,
+td,
+th,
+label,
+.caption,
+.small-text {
+    font-size: clamp(14px, 1.2vw, 16px);
+    line-height: 1.6;
+}
+
+/* ── Global: ensure headings scale appropriately ── */
+h1 {
+    font-size: clamp(28px, 8vw, 48px);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(24px, 6vw, 36px);
+    line-height: 1.25;
+}
+
+h3,
+h4 {
+    font-size: clamp(20px, 5vw, 28px);
+    line-height: 1.3;
+}
+
+/* ── Mobile: 320px–767px ── */
+@media (max-width: 767px) {
+
+    /* Home "Our Team" preview: stack cleanly, correct order, no overlap */
+    .team-preview-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .team-preview-card,
+    .team-preview-card.center {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 0 !important;
+    }
+
+    /* Force mobile order: Doss → Paul Charles Nova → Dhivya */
+    .team-preview-card.center {
+        order: 1 !important;
+    }
+
+    .team-preview-card:nth-child(1) {
+        order: 2 !important;
+    }
+
+    .team-preview-card:nth-child(3) {
+        order: 3 !important;
+    }
+
+    /* ── Container: reduce horizontal padding ── */
+    .container {
+        width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+        margin: 0 auto;
+    }
+
+    /* ── Section padding: reduce for mobile ── */
+    section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* ── Hero sections: reduce height and padding ── */
+    .hero {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 60px 16px !important;
+    }
+
+    .hero-inner {
+        width: 100% !important;
+        padding: 40px 0 30px !important;
+        gap: 24px !important;
+    }
+
+    .hero-copy {
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        text-align: center;
+    }
+
+    .hero-description {
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .hero-actions {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .hero-actions .split-button,
+    .hero-actions .header-contact {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* ── Hero figure: scale down on mobile ── */
+    .hero-figure {
+        min-height: 200px !important;
+        height: clamp(200px, 40vh, 300px) !important;
+        margin-top: 20px !important;
+    }
+
+    .hero-statue {
+        height: 100% !important;
+        max-height: 300px !important;
+    }
+
+    .hero-figure__halo {
+        width: min(80vw, 250px) !important;
+    }
+
+    .hero-figure__rule {
+        display: none !important;
+    }
+
+    /* ── Eyebrow and headings ── */
+    .eyebrow {
+        font-size: 14px !important;
+        letter-spacing: 1px !important;
+        line-height: 1.4 !important;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: clamp(32px, 10vw, 56px) !important;
+        letter-spacing: 0 !important;
+        text-align: center;
+    }
+
+    h1 span {
+        white-space: normal !important;
+        display: block !important;
+    }
+
+    .hero-subtitle {
+        font-size: clamp(14px, 4vw, 18px) !important;
+        letter-spacing: 0.12em !important;
+        line-height: 1.5 !important;
+        text-align: center;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .hero-description {
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+        text-align: center;
+    }
+
+    /* ── Split buttons: full width on mobile ── */
+    .split-button {
+        width: 100% !important;
+        justify-content: center !important;
+        height: 56px !important;
+        padding: 0 16px 0 24px !important;
+    }
+
+    .split-button .button-label {
+        text-align: center !important;
+        white-space: normal !important;
+    }
+
+    .split-button .plus {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .header-contact {
+        width: 100% !important;
+        height: 48px !important;
+        justify-content: center !important;
+    }
+
+    /* ── Grids: stack to single column ── */
+    .practice-preview-grid,
+    .expertise-preview-grid,
+    .team-preview-grid,
+    .service-grid,
+    .steps-grid,
+    .leaders-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .practice-preview-card,
+    .expertise-preview-card,
+    .team-preview-card,
+    .service-item,
+    .step-card,
+    .leader-card {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .team-preview-card.center {
+        margin-top: 0 !important;
+    }
+
+    /* ── Stats grid ── */
+    .about-preview-stats {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* ── About preview inner ── */
+    .about-preview-inner {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+
+    /* ── Contact cards ── */
+    .contact-cards {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    .contact-card {
+        padding: 24px 16px !important;
+    }
+
+    /* ── Appointment form ── */
+    .appointment-wrap,
+    .visit-wrap {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    .appointment-form {
+        padding: 24px 16px !important;
+    }
+
+    /* ── Practice areas grid ── */
+    .practice-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .portrait-column {
+        padding: 0 !important;
+    }
+
+    .portrait-frame {
+        max-width: 300px !important;
+        margin: 0 auto !important;
+    }
+
+    .floating-badge {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    .floating-badge svg {
+        width: 38px !important;
+        height: 42px !important;
+    }
+
+    .badge-top {
+        right: -25px !important;
+        top: 24px !important;
+    }
+
+    .badge-left {
+        left: -25px !important;
+    }
+
+    .badge-bottom {
+        right: 18px !important;
+        bottom: -22px !important;
+    }
+
+    /* ── Practice rows ── */
+    .practice-row {
+        font-size: 13px !important;
+        gap: 10px !important;
+        min-height: 55px !important;
+        padding: 10px 8px !important;
+    }
+
+    .row-arrow {
+        width: 24px !important;
+        height: 24px !important;
+        flex-basis: 24px !important;
+        margin-left: 3px !important;
+    }
+
+    .practice-icon {
+        width: 27px !important;
+        flex-basis: 27px !important;
+    }
+
+    .practice-icon svg {
+        width: 25px !important;
+        height: 29px !important;
+    }
+
+    /* ── Leader photos ── */
+    .leader-photo {
+        height: 105vw !important;
+        max-height: 400px !important;
+    }
+
+    .social {
+        right: -20px !important;
+    }
+
+    /* ── Footer ── */
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+
+    .footer-bottom {
+        flex-direction: column !important;
+        gap: 12px !important;
+        text-align: center;
+    }
+
+    /* ── Social dock ── */
+    .social-dock {
+        top: auto !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        left: 0 !important;
+        transform: none !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        border-radius: 12px 12px 0 0 !important;
+        border-right: 1px solid rgba(227, 198, 94, 0.25) !important;
+        border-bottom: 0 !important;
+    }
+
+    .social-dock__link {
+        width: 20% !important;
+        height: 48px !important;
+    }
+
+    .social-dock__link+.social-dock__link {
+        border-top: 0 !important;
+        border-left: 1px solid rgba(227, 198, 94, 0.12) !important;
+    }
+
+    .social-dock__tooltip {
+        display: none !important;
+    }
+
+    /* ── Contact preview ── */
+    .contact-preview-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+
+    .contact-preview {
+        padding: 60px 16px !important;
+    }
+
+    .contact-preview-card {
+        padding: 20px 16px !important;
+        gap: 16px !important;
+    }
+
+    .contact-preview-icon {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .contact-preview-icon svg {
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    .contact-preview-cta {
+        padding: 28px 20px !important;
+    }
+
+    /* ── Legal motifs: hide on mobile ── */
+    .legal-motif {
+        display: none !important;
+    }
+
+    /* ── Search panel ── */
+    .search-panel {
+        right: 12px !important;
+        max-width: calc(100vw - 24px) !important;
+        padding: 16px !important;
+    }
+
+    .search-panel input {
+        width: 100% !important;
+    }
+
+    /* ── Dialog ── */
+    dialog {
+        width: calc(100% - 32px) !important;
+        padding: 24px !important;
+        margin: 16px !important;
+    }
+
+    /* ── Brand ── */
+    .brand {
+        width: auto !important;
+        max-width: 60% !important;
+        padding: 0 12px !important;
+        font-size: 14px !important;
+        gap: 6px !important;
+    }
+
+    .brand img {
+        max-width: 140px !important;
+    }
+
+    .brand-emblem {
+        font-size: 28px !important;
+    }
+
+    /* ── Phone number: hide on small mobile ── */
+    .phone {
+        display: none !important;
+    }
+
+    /* ── Header actions gap ── */
+    .header-actions {
+        gap: 6px !important;
+    }
+
+    /* ── Search toggle ── */
+    .search-toggle {
+        padding: 6px !important;
+    }
+
+    .search-toggle svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* ── FAQ ── */
+    .faq-item summary {
+        padding: 16px 20px !important;
+        font-size: 16px !important;
+    }
+
+    .faq-item__answer {
+        padding: 0 20px 16px !important;
+        font-size: 14px !important;
+    }
+
+    /* ── Visit map ── */
+    .visit-map {
+        min-height: 250px !important;
+    }
+
+    .visit-map iframe {
+        min-height: 250px !important;
+    }
+
+    /* ── CTA buttons ── */
+    .cta-buttons {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .cta-btn {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    /* ── Practice detail ── */
+    .practice-detail h2 {
+        font-size: 22px !important;
+    }
+
+    .practice-detail h3 {
+        font-size: 18px !important;
+    }
+
+    .practice-detail p,
+    .practice-detail li {
+        font-size: 14px !important;
+    }
+
+    /* ── Section headings ── */
+    .section-heading {
+        margin-bottom: 40px !important;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(28px, 8vw, 36px) !important;
+    }
+
+    .section-heading p {
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+    }
+
+    /* ── Practice heading ── */
+    .practice-heading h1 {
+        font-size: 28px !important;
+    }
+
+    .practice-heading p {
+        font-size: 14px !important;
+    }
+
+    /* ── About copy ── */
+    .about-copy {
+        width: 100% !important;
+        font-size: 16px !important;
+        line-height: 1.8 !important;
+    }
+
+    /* ── Practice section padding ── */
+    .practice-section {
+        padding: 32px 16px 60px !important;
+    }
+
+    /* ── Contact section padding ── */
+    .contact-section {
+        padding: 48px 16px !important;
+    }
+
+    /* ── Contact section container ── */
+    .contact-section .container {
+        width: 100% !important;
+    }
+
+    /* ── Service item ── */
+    .service-item {
+        padding: 20px 16px !important;
+    }
+
+    /* ── Step card ── */
+    .step-card {
+        padding: 32px 20px 28px !important;
+    }
+
+    /* ── Visit block ── */
+    .visit-block {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .visit-block__icon {
+        align-self: flex-start !important;
+    }
+
+    /* ── Hero contact hero ── */
+    .hero.contact-hero {
+        height: auto !important;
+        min-height: 420px !important;
+        padding: 50px 16px !important;
+    }
+
+    .hero.contact-hero .hero-inner {
+        padding: 40px 0 30px !important;
+    }
+
+    .hero.contact-hero .hero-copy {
+        max-width: 100% !important;
+    }
+
+    .hero.contact-hero h1 {
+        font-size: clamp(32px, 8vw, 48px) !important;
+    }
+
+    .hero.contact-hero .hero-subtitle {
+        font-size: clamp(16px, 4vw, 20px) !important;
+    }
+
+    .hero.contact-hero .hero-description {
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+        max-width: 100% !important;
+    }
+
+    /* ── Practice hero ── */
+    .hero.practice-hero {
+        height: auto !important;
+        min-height: 400px !important;
+        padding: 50px 16px !important;
+    }
+
+    .hero.practice-hero .hero-inner {
+        padding: 40px 0 30px !important;
+    }
+
+    .hero.practice-hero .hero-copy {
+        max-width: 100% !important;
+        padding-left: 0 !important;
+    }
+
+    .hero.practice-hero h1 {
+        font-size: clamp(32px, 8vw, 48px) !important;
+    }
+
+    .hero.practice-hero .hero-subtitle {
+        font-size: clamp(16px, 4vw, 20px) !important;
+    }
+
+    .hero.practice-hero .hero-description {
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+        max-width: 100% !important;
+    }
+
+    /* ── Expertise hero ── */
+    .hero.expertise-hero {
+        height: auto !important;
+        min-height: 400px !important;
+        padding: 50px 16px !important;
+    }
+
+    /* ── Homepage specific: practice preview ── */
+    .practice-preview-inner {
+        width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .practice-preview-header {
+        margin-bottom: 32px !important;
+    }
+
+    .practice-preview-header h2 {
+        font-size: clamp(28px, 8vw, 40px) !important;
+    }
+
+    .practice-preview-header p {
+        font-size: 16px !important;
+    }
+
+    /* ── Homepage specific: expertise preview ── */
+    .expertise-preview-inner {
+        width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .expertise-preview-header {
+        margin-bottom: 32px !important;
+    }
+
+    .expertise-preview-header h2 {
+        font-size: clamp(28px, 8vw, 40px) !important;
+    }
+
+    .expertise-preview-header p {
+        font-size: 16px !important;
+    }
+
+    /* ── Homepage specific: about preview ── */
+    .about-preview-inner {
+        width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .about-preview-copy h2 {
+        font-size: clamp(28px, 8vw, 40px) !important;
+    }
+
+    .about-preview-copy p {
+        font-size: 16px !important;
+        line-height: 1.8 !important;
+    }
+
+    .about-preview-link {
+        justify-content: center !important;
+    }
+
+    /* ── Homepage specific: team preview ── */
+    .team-preview-inner {
+        width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .team-preview-header {
+        margin-bottom: 40px !important;
+    }
+
+    .team-preview-header h2 {
+        font-size: clamp(28px, 8vw, 40px) !important;
+    }
+
+    .team-preview-header p {
+        font-size: 16px !important;
+    }
+
+    .team-preview-link {
+        justify-content: center !important;
+    }
+
+    /* ── Homepage specific: contact preview ── */
+    .contact-preview-inner {
+        max-width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .contact-preview-header {
+        margin-bottom: 40px !important;
+    }
+
+    .contact-preview-header h2 {
+        font-size: clamp(28px, 8vw, 40px) !important;
+    }
+
+    .contact-preview-header>p:last-child {
+        font-size: 15px !important;
+    }
+
+    /* ── Homepage hero specific ── */
+    .hero-inner {
+        width: calc(100% - 32px) !important;
+    }
+
+    .hero-copy {
+        max-width: 100% !important;
+    }
+
+    /* ── Split button on mobile ── */
+    .consultation {
+        --cta-height: 56px !important;
+        --cta-cut: 16px !important;
+    }
+
+    .consultation .plus {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .consultation .button-label {
+        font-size: 12px !important;
+        gap: 8px !important;
+    }
+
+    .consultation .button-label::before {
+        width: 12px !important;
+    }
+
+    /* ── Very narrow phones: 320px–375px ── */
+    @media (max-width: 375px) {
+        .container {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        section {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .hero {
+            padding: 50px 12px !important;
+        }
+
+        .hero-inner {
+            padding: 32px 0 24px !important;
+            gap: 18px !important;
+        }
+
+        .hero-figure {
+            height: clamp(180px, 35vh, 260px) !important;
+        }
+
+        .hero-statue {
+            max-height: 260px !important;
+        }
+
+        .hero-figure__halo {
+            width: min(85vw, 220px) !important;
+        }
+
+        h1 {
+            font-size: clamp(28px, 11vw, 44px) !important;
+        }
+
+        .split-button {
+            height: 52px !important;
+            padding: 0 14px 0 20px !important;
+        }
+
+        .split-button .plus {
+            width: 30px !important;
+            height: 30px !important;
+        }
+
+        .header-contact {
+            height: 44px !important;
+            padding: 0 10px 0 14px !important;
+        }
+
+        .header-contact .plus {
+            width: 26px !important;
+            height: 24px !important;
+            padding-left: 6px !important;
+        }
+
+        .header-contact .button-label {
+            font-size: 11px !important;
+            gap: 6px !important;
+        }
+
+        .header-contact .button-label::before {
+            width: 4px !important;
+            height: 4px !important;
+        }
+
+        .practice-preview-card,
+        .expertise-preview-card,
+        .team-preview-card,
+        .service-item,
+        .step-card,
+        .leader-card,
+        .contact-card {
+            padding: 20px 16px !important;
+        }
+
+        .contact-preview-card {
+            padding: 16px 14px !important;
+            gap: 12px !important;
+        }
+
+        .contact-preview-icon {
+            width: 40px !important;
+            height: 40px !important;
+        }
+
+        .contact-preview-icon svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+
+        .contact-preview-cta {
+            padding: 24px 16px !important;
+        }
+
+        .appointment-form {
+            padding: 20px 14px !important;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            padding: 12px 14px !important;
+            font-size: 14px !important;
+        }
+
+        .form-submit {
+            height: 50px !important;
+            padding: 0 24px !important;
+            font-size: 14px !important;
+        }
+
+        .faq-item summary {
+            padding: 14px 18px !important;
+            font-size: 15px !important;
+        }
+
+        .faq-item__answer {
+            padding: 0 18px 14px !important;
+            font-size: 14px !important;
+        }
+
+        .visit-map {
+            min-height: 220px !important;
+        }
+
+        .visit-map iframe {
+            min-height: 220px !important;
+        }
+
+        .social-dock__link {
+            width: 25% !important;
+            height: 44px !important;
+        }
+
+        .social-dock__link svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+
+        .brand {
+            max-width: 70% !important;
+            padding: 0 10px !important;
+            font-size: 13px !important;
+        }
+
+        .brand img {
+            max-width: 120px !important;
+        }
+
+        .brand-emblem {
+            font-size: 26px !important;
+        }
+
+        .search-panel {
+            right: 10px !important;
+            max-width: calc(100vw - 20px) !important;
+            padding: 14px !important;
+        }
+
+        dialog {
+            width: calc(100% - 24px) !important;
+            padding: 20px !important;
+            margin: 12px !important;
+        }
+
+        .practice-grid {
+            gap: 24px !important;
+        }
+
+        .portrait-frame {
+            max-width: 260px !important;
+        }
+
+        .floating-badge {
+            width: 55px !important;
+            height: 55px !important;
+        }
+
+        .floating-badge svg {
+            width: 34px !important;
+            height: 38px !important;
+        }
+
+        .badge-top {
+            right: -22px !important;
+            top: 20px !important;
+        }
+
+        .badge-left {
+            left: -22px !important;
+        }
+
+        .badge-bottom {
+            right: 16px !important;
+            bottom: -20px !important;
+        }
+
+        .leader-photo {
+            height: 110vw !important;
+            max-height: 360px !important;
+        }
+
+        .social {
+            right: -18px !important;
+        }
+
+        .footer-grid {
+            gap: 20px !important;
+        }
+
+        .footer-bottom {
+            gap: 10px !important;
+            font-size: 12px !important;
+        }
+
+        .contact-preview {
+            padding: 50px 12px !important;
+        }
+
+        .contact-preview-header {
+            margin-bottom: 32px !important;
+        }
+
+        .contact-preview-card {
+            padding: 18px 14px !important;
+            gap: 14px !important;
+        }
+
+        .contact-preview-cta {
+            padding: 24px 16px !important;
+        }
+
+        .practice-preview-header {
+            margin-bottom: 28px !important;
+        }
+
+        .expertise-preview-header {
+            margin-bottom: 28px !important;
+        }
+
+        .team-preview-header {
+            margin-bottom: 32px !important;
+        }
+
+        .about-preview-inner {
+            gap: 24px !important;
+        }
+
+        .about-preview-stats {
+            gap: 14px !important;
+        }
+
+        .about-preview-stat {
+            padding: 24px 14px !important;
+        }
+
+        .about-preview-stat-num {
+            font-size: clamp(24px, 6vw, 32px) !important;
+        }
+
+        .about-preview-stat-label {
+            font-size: 12px !important;
+        }
+
+        .practice-preview-card,
+        .expertise-preview-card,
+        .team-preview-card {
+            padding: 24px 16px !important;
+        }
+
+        .practice-preview-card h3,
+        .expertise-preview-card h3,
+        .team-preview-info h3 {
+            font-size: 18px !important;
+        }
+
+        .practice-preview-card p,
+        .expertise-preview-card p,
+        .team-preview-info p {
+            font-size: 13px !important;
+        }
+
+        .service-item {
+            padding: 18px 14px !important;
+        }
+
+        .step-card {
+            padding: 28px 16px 24px !important;
+        }
+
+        .step-card__num {
+            width: 52px !important;
+            height: 52px !important;
+            font-size: 22px !important;
+        }
+
+        .visit-block__icon {
+            width: 44px !important;
+            height: 44px !important;
+        }
+
+        .visit-block__icon svg {
+            width: 22px !important;
+            height: 22px !important;
+        }
+
+        .visit-block h3 {
+            font-size: 17px !important;
+        }
+
+        .visit-block p {
+            font-size: 14px !important;
+        }
+
+        .cta-btn {
+            height: 50px !important;
+            padding: 0 24px !important;
+            font-size: 14px !important;
+        }
+
+        .contact-preview-button {
+            padding: 12px 24px !important;
+            font-size: 14px !important;
+        }
+    }
+}
+
+/* ── Tablet: 768px–1023px ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    .container {
+        width: 100%;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .hero-inner {
+        width: calc(100% - 48px) !important;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.6fr) !important;
+        gap: 24px !important;
+        padding: 54px 0 44px !important;
+    }
+
+    .hero-copy {
+        max-width: 580px !important;
+        padding-left: 0 !important;
+        text-align: left;
+    }
+
+    .hero-description {
+        max-width: 480px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        text-align: left;
+    }
+
+    .hero-actions {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 16px !important;
+    }
+
+    .hero-actions .split-button,
+    .hero-actions .header-contact {
+        width: auto !important;
+    }
+
+    .hero-figure {
+        min-height: 250px !important;
+        height: clamp(250px, 35vh, 340px) !important;
+    }
+
+    .hero-statue {
+        height: 100% !important;
+        max-height: 340px !important;
+    }
+
+    .hero-figure__halo {
+        width: min(40vw, 420px) !important;
+    }
+
+    h1 {
+        font-size: clamp(48px, 6vw, 66px) !important;
+        text-align: left;
+    }
+
+    h1 span {
+        white-space: nowrap !important;
+        display: block !important;
+    }
+
+    .eyebrow {
+        text-align: left;
+    }
+
+    .hero-subtitle {
+        text-align: left;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .hero-description {
+        text-align: left;
+    }
+
+    /* ── Grids: 2 columns on tablet ── */
+    .practice-preview-grid,
+    .expertise-preview-grid,
+    .team-preview-grid,
+    .service-grid,
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px !important;
+    }
+
+    .leaders-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px !important;
+        max-width: 700px !important;
+    }
+
+    .leader-wrap.center {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+        width: 75% !important;
+        justify-self: center !important;
+    }
+
+    .team-preview-card.center {
+        margin-top: 0 !important;
+    }
+
+    /* ── About preview: 2 columns ── */
+    .about-preview-inner {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 40px !important;
+    }
+
+    /* ── Contact cards: 2 columns ── */
+    .contact-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    /* ── Practice areas: 2 columns ── */
+    .practice-grid {
+        grid-template-columns: minmax(260px, 35%) minmax(0, 1fr) !important;
+        gap: 50px !important;
+        max-width: 900px !important;
+    }
+
+    .portrait-frame {
+        max-width: 300px !important;
+    }
+
+    /* ── Footer: 3 columns ── */
+    .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr !important;
+        gap: 32px !important;
+    }
+
+    /* ── Social dock ── */
+    .social-dock__link {
+        width: 46px !important;
+        height: 46px !important;
+    }
+
+    .social-dock__link svg {
+        width: 19px !important;
+        height: 19px !important;
+    }
+
+    .social-dock__tooltip {
+        display: none !important;
+    }
+
+    /* ── Contact preview: 2 columns ── */
+    .contact-preview-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 40px !important;
+    }
+
+    .contact-preview {
+        padding: 80px 24px !important;
+    }
+
+    /* ── Appointment form: 2 columns ── */
+    .appointment-wrap,
+    .visit-wrap {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 40px !important;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 20px !important;
+    }
+
+    /* ── Legal motifs: hide on tablet ── */
+    .legal-motif {
+        display: none !important;
+    }
+
+    /* ── Practice detail ── */
+    .practice-detail h2 {
+        font-size: 24px !important;
+    }
+
+    .practice-detail h3 {
+        font-size: 18px !important;
+    }
+
+    /* ── Section headings ── */
+    .section-heading h2 {
+        font-size: clamp(32px, 6vw, 42px) !important;
+    }
+
+    /* ── Practice heading ── */
+    .practice-heading h1 {
+        font-size: 36px !important;
+    }
+
+    /* ── Homepage specific ── */
+    .practice-preview-inner,
+    .expertise-preview-inner,
+    .about-preview-inner,
+    .team-preview-inner,
+    .contact-preview-inner {
+        width: 100% !important;
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    .practice-preview-header,
+    .expertise-preview-header,
+    .team-preview-header,
+    .contact-preview-header {
+        margin-bottom: 40px !important;
+    }
+
+    .practice-preview-header h2,
+    .expertise-preview-header h2,
+    .team-preview-header h2,
+    .contact-preview-header h2 {
+        font-size: clamp(32px, 6vw, 44px) !important;
+    }
+
+    .hero-inner {
+        width: calc(100% - 48px) !important;
+    }
+}
+
+/* ── Laptop: 1024px–1439px ── */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+    .container {
+        width: 100%;
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .hero-inner {
+        width: min(1220px, calc(100% - 64px)) !important;
+    }
+
+    /* ── Grids: 3 columns ── */
+    .practice-preview-grid,
+    .expertise-preview-grid,
+    .team-preview-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 24px !important;
+    }
+
+    .leaders-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 30px !important;
+        max-width: 1540px !important;
+    }
+
+    .leader-wrap.center {
+        margin-top: 100px !important;
+    }
+
+    .team-preview-card.center {
+        margin-top: -80px !important;
+    }
+
+    /* ── Practice areas ── */
+    .practice-grid {
+        grid-template-columns: 410px minmax(0, 914px) !important;
+        gap: 100px !important;
+        max-width: 1424px !important;
+    }
+
+    /* ── Footer ── */
+    .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr !important;
+        gap: clamp(28px, 4vw, 56px) !important;
+    }
+
+    /* ── Social dock ── */
+    .social-dock__link {
+        width: 52px !important;
+        height: 52px !important;
+    }
+
+    .social-dock__link svg {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .social-dock__tooltip {
+        display: none !important;
+    }
+
+    /* ── Contact preview ── */
+    .contact-preview-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 40px !important;
+    }
+
+    .contact-preview {
+        padding: 100px 32px !important;
+    }
+
+    /* ── Legal motifs: reduced size ── */
+    .legal-motif {
+        --motif-size: 46px !important;
+        --motif-opacity: 0.11 !important;
+    }
+
+    .legal-motif--books {
+        --motif-size: 52px !important;
+    }
+
+    .legal-motif--briefcase {
+        --motif-size: 50px !important;
+    }
+
+    .legal-motif--coat {
+        --motif-size: 54px !important;
+    }
+
+    .legal-motif--stamp {
+        --motif-size: 46px !important;
+    }
+
+    .practice-section>.legal-motif--gown {
+        --motif-size: 44px !important;
+    }
+
+    .practice-section>.legal-motif--coat {
+        --motif-size: 52px !important;
+    }
+
+    .practice-section>.legal-motif--stamp {
+        --motif-size: 46px !important;
+    }
+
+    /* ── Homepage specific ── */
+    .practice-preview-inner,
+    .expertise-preview-inner,
+    .about-preview-inner,
+    .team-preview-inner,
+    .contact-preview-inner {
+        width: min(1320px, calc(100% - 64px)) !important;
+    }
+}
+
+/* ── Desktop: 1440px+ ── */
+@media (min-width: 1440px) {
+
+    .container {
+        width: 100%;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .hero-inner {
+        width: min(1320px, calc(100% - 80px)) !important;
+    }
+
+    /* ── Practice areas: full width with transform ── */
+    .practice-grid {
+        grid-template-columns: 410px minmax(0, 914px) !important;
+        gap: 100px !important;
+        max-width: 1424px !important;
+        transform: translateX(60px) !important;
+    }
+
+    /* ── Legal motifs: full size ── */
+    .legal-motif {
+        --motif-size: 80px !important;
+        --motif-opacity: 0.16 !important;
+    }
+
+    .legal-motif--books {
+        --motif-size: 62px !important;
+    }
+
+    .legal-motif--briefcase {
+        --motif-size: 82px !important;
+    }
+
+    .legal-motif--coat {
+        --motif-size: 82px !important;
+    }
+
+    .legal-motif--stamp {
+        --motif-size: 64px !important;
+    }
+
+    .practice-section>.legal-motif--gown {
+        --motif-size: 52px !important;
+    }
+
+    .practice-section>.legal-motif--coat {
+        --motif-size: 64px !important;
+    }
+
+    .practice-section>.legal-motif--stamp {
+        --motif-size: 56px !important;
+    }
+
+    /* ── Homepage specific ── */
+    .practice-preview-inner,
+    .expertise-preview-inner,
+    .about-preview-inner,
+    .team-preview-inner,
+    .contact-preview-inner {
+        width: min(1320px, calc(100% - 80px)) !important;
+    }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .legal-motif {
+        animation: none !important;
+        opacity: var(--motif-opacity) !important;
+        transform: rotate(var(--motif-rotate)) !important;
+    }
+
+    .split-button {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .split-button::before {
+        transition: none !important;
+    }
+
+    .split-button::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .split-button:hover {
+        transform: none !important;
+    }
+
+    .split-button:active {
+        transform: none !important;
+    }
+}
+
+/* ── Ensure no horizontal scroll on any element ── */
+* {
+    max-width: 100%;
+}

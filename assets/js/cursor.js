@@ -1,4 +1,5 @@
 (() => {
+    'use strict';
     const dot = document.querySelector('.cursor-dot');
     const ring = document.querySelector('.cursor-ring');
     if (!dot || !ring) return;

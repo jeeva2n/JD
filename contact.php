@@ -39,10 +39,78 @@ $consultServices = [
     ['Other Legal Matters', 'doc'],
 ];
 
-// Form handling (demo: stores a success flag; wire to mail/CRM as needed).
+// ── CSRF protection ──
+function csrfToken(): string
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function csrfValid(string $token): bool
+{
+    if (!isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+        return false;
+    }
+    return hash_equals($_SESSION['csrf_token'], $token);
+}
+
+// ── Input sanitization ──
+function sanitizeInput(string $value): string
+{
+    return trim(htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'));
+}
+
+// ── Form handling ──
 $formSuccess = false;
+$formErrors = [];
+$csrfToken = csrfToken();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment'])) {
-    $formSuccess = true;
+    // CSRF validation
+    if (!csrfValid($_POST['csrf_token'] ?? '')) {
+        $formErrors[] = 'Invalid security token. Please refresh the page and try again.';
+    } else {
+        // Sanitize all inputs
+        $fullName = sanitizeInput($_POST['fullName'] ?? '');
+        $email = sanitizeInput($_POST['email'] ?? '');
+        $phone = sanitizeInput($_POST['phone'] ?? '');
+        $practiceArea = sanitizeInput($_POST['practiceArea'] ?? '');
+        $prefDate = sanitizeInput($_POST['prefDate'] ?? '');
+        $prefTime = sanitizeInput($_POST['prefTime'] ?? '');
+        $message = sanitizeInput($_POST['message'] ?? '');
+
+        // Server-side validation
+        if ($fullName === '') {
+            $formErrors[] = 'Full name is required.';
+        }
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $formErrors[] = 'A valid email address is required.';
+        }
+        if ($phone === '') {
+            $formErrors[] = 'Phone number is required.';
+        }
+        if ($practiceArea === '') {
+            $formErrors[] = 'Please select a practice area.';
+        }
+        if ($prefDate === '') {
+            $formErrors[] = 'Preferred consultation date is required.';
+        }
+        if ($prefTime === '') {
+            $formErrors[] = 'Preferred time is required.';
+        }
+        if ($message === '') {
+            $formErrors[] = 'Please describe your legal matter.';
+        }
+
+        if (empty($formErrors)) {
+            $formSuccess = true;
+            // Regenerate CSRF token after successful submission
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            $csrfToken = $_SESSION['csrf_token'];
+        }
+    }
 }
 
 $faqs = [
@@ -58,12 +126,14 @@ $faqs = [
 
 <head>
     <meta charset="utf-8">
+    <base href="<?php echo rtrim(BASE_PATH, '/') . '/'; ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Booking & Contact Us | <?= h(SITE_NAME) ?></title>
     <meta name="description"
         content="Book a legal consultation with <?= h(SITE_NAME) ?>. Reach our office by phone, email, or request an appointment online.">
     <link rel="stylesheet" href="assets/css/pages/contact.css">
     <link rel="stylesheet" href="assets/css/components/legal-motifs.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="preload" as="image" href="assets/images/get in touch.jpg" fetchpriority="high">
 </head>
 
@@ -116,7 +186,7 @@ $faqs = [
                         <h3>Visit Our Office</h3>
                         <p><?= h(ADDRESS_LINE1) ?><br><?= h(ADDRESS_LINE2) ?></p>
                     </div>
-                    <a class="contact-card" href="#appointment">
+                    <a class="contact-card" href="contact.php#appointment">
                         <span class="contact-card__icon"><?= icon('calendar') ?></span>
                         <h3>Book Consultation</h3>
                         <p>Request an appointment online</p>
@@ -147,12 +217,24 @@ $faqs = [
                     </ul>
                 </div>
 
-                <form class="appointment-form" method="post" action="#appointment" novalidate>
+                <form class="appointment-form" method="post" action="contact.php#appointment" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?= h($csrfToken) ?>">
                     <?php if ($formSuccess): ?>
                         <p class="form-note" role="status"
                             style="grid-column:1/-1;background:#eef6ec;border:1px solid #cfe3c8;color:#2f6b32;padding:14px 16px;border-radius:10px;">
                             Thank you — your appointment request has been received. Our office will contact you shortly to
                             confirm.</p>
+                    <?php endif; ?>
+                    <?php if (!empty($formErrors)): ?>
+                        <div class="form-errors" role="alert"
+                            style="grid-column:1/-1;background:#fdecea;border:1px solid #e3b3b3;color:#8a1f1f;padding:14px 16px;border-radius:10px;margin-bottom:16px;">
+                            <strong>Please fix the following:</strong>
+                            <ul style="margin:8px 0 0 0;padding-left:20px;">
+                                <?php foreach ($formErrors as $err): ?>
+                                    <li><?= h($err) ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
                     <?php endif; ?>
 
                     <div class="form-grid">
@@ -296,10 +378,7 @@ $faqs = [
                         </div>
                     </div>
                     <div class="visit-map">
-                        <iframe
-                            src="https://www.google.com/maps?q=<?= h(urlencode(ADDRESS_LINE1 . ' ' . ADDRESS_LINE2)) ?>&output=embed"
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                            title="Map showing the location of <?= h(SITE_NAME) ?> office"></iframe>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3886.766351435664!2d80.09031297507785!3d13.050538987271981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDAzJzAxLjkiTiA4MMKwMDUnMzQuNCJF!5e0!3m2!1sen!2sin!4v1796362467083!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
                 </div>
             </div>
@@ -358,7 +437,7 @@ $faqs = [
                 <h2 id="cta-title">Let Us Help You Find the Right Legal Way Forward.</h2>
                 <p>Connect with our team today and take the first step toward clear, practical legal counsel.</p>
                 <div class="cta-buttons">
-                    <a class="cta-btn cta-btn--primary" href="#appointment">Book a Consultation</a>
+                    <a class="cta-btn cta-btn--primary" href="contact.php#appointment">Book a Consultation</a>
                     <a class="cta-btn cta-btn--ghost" href="mailto:<?= h(CONTACT_EMAIL) ?>">Contact Our Team</a>
                 </div>
             </div>

@@ -1,6 +1,7 @@
 <?php
-// Use your own authorized portrait. Never use a screenshot containing interface text.
-$portrait = 'assets/images/portrait.jpg';
+require __DIR__ . '/includes/config.php';
+// Practice-area feature image (Justice and Investigation Still Life).
+$portrait = 'assets/images/Justice and Investigation Still Life.png';
 $areas = [
     ['Arbitration - Arbitration Law, ICA, Domestic Arbitrations', 'arbitration', 'people'],
     ['Commercial Litigation - Civil Law', 'commercial-litigation', 'scales'],
@@ -60,9 +61,11 @@ function icon($name)
 
 <head>
     <meta charset="utf-8">
+    <base href="<?php echo rtrim(BASE_PATH, '/') . '/'; ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Our Practice Areas | JD ASSOCIATES LLP</title>
     <link rel="stylesheet" href="assets/css/pages/practice-areas.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="preload" as="image" href="assets/images/practiceareas.jpg" fetchpriority="high">
 </head>
 
@@ -87,8 +90,10 @@ function icon($name)
         <div class="practice-grid">
             <div class="portrait-column">
                 <div class="portrait-frame">
-                    <?php if (is_file(__DIR__ . '/' . $portrait)): ?><img class="portrait" src="<?= h($portrait) ?>"
-                            alt="JD ASSOCIATES LLP legal professional" width="410" height="612"><?php else: ?>
+                    <?php if (is_file(__DIR__ . '/' . $portrait)): ?><img class="portrait"
+                            src="<?= h(str_replace(' ', '%20', $portrait)) ?>"
+                            alt="Justice and Investigation Still Life — JD ASSOCIATES LLP" width="410"
+                            height="612"><?php else: ?>
                         <div class="portrait-placeholder"><span>Add your authorized
                                 portrait<br><small>assets/images/portrait.jpg</small></span></div><?php endif; ?>
                     <span class="floating-badge badge-top"><?= icon('scales') ?></span>

@@ -19,9 +19,11 @@ if (!defined('JD_NAV_RENDERED')) {
     $jdNavActive = function (string $page) use ($jdNavCurrent): string {
         return $page === $jdNavCurrent ? ' is-active' : '';
     };
-    $jdNavLogo = file_exists(__DIR__ . '/../assets/logo.svg')
-        ? 'assets/logo.svg'
-        : (file_exists(__DIR__ . '/../assets/logo.png') ? 'assets/logo.png' : '');
+    $jdNavLogo = file_exists(__DIR__ . '/../assets/images/Logo.jpeg')
+        ? 'assets/images/Logo.jpeg'
+        : (file_exists(__DIR__ . '/../assets/logo.svg')
+            ? 'assets/logo.svg'
+            : (file_exists(__DIR__ . '/../assets/logo.png') ? 'assets/logo.png' : ''));
     ?>
     <style>
         @font-face {
@@ -47,7 +49,7 @@ if (!defined('JD_NAV_RENDERED')) {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 88px;
+            height: 116px;
             padding: 0 clamp(16px, 4vw, 56px);
             background: linear-gradient(110deg, #0e121b, #171a20 65%, #28292a);
             border-bottom: 1px solid rgba(185, 150, 126, 0.35);
@@ -74,8 +76,8 @@ if (!defined('JD_NAV_RENDERED')) {
         }
 
         .jdnav__brand img {
-            width: 46px;
-            max-height: 52px;
+            width: 115px;
+            max-height: 110px;
             object-fit: contain;
         }
 
@@ -210,7 +212,12 @@ if (!defined('JD_NAV_RENDERED')) {
 
         @media (max-width: 860px) {
             .jdnav {
-                height: 72px;
+                height: 92px;
+            }
+
+            .jdnav__brand img {
+                width: 92px;
+                max-height: 88px;
             }
 
             .jdnav__toggle {
@@ -301,7 +308,26 @@ if (!defined('JD_NAV_RENDERED')) {
             });
 
             menu.addEventListener('click', function (e) {
-                if (e.target.closest('a')) closeMenu();
+                var link = e.target.closest('a');
+                if (!link) return;
+                closeMenu();
+
+                // Flag an internal navigation request so the destination page
+                // can smoothly scroll past its large hero to the main content.
+                // Only top-level page links (no "#hash", not Home) qualify, so
+                // deep links such as our-team.php#profile keep working normally.
+                var href = link.getAttribute('href') || '';
+                if (href.indexOf('#') !== -1) return;
+                var page = href.split('?')[0].split('#')[0];
+                if (!page) return;
+                try {
+                    if (/^index\.php$/i.test(page)) {
+                        // Home always opens at the very top.
+                        sessionStorage.removeItem('jdAutoScroll');
+                    } else {
+                        sessionStorage.setItem('jdAutoScroll', '1');
+                    }
+                } catch (err) { /* sessionStorage unavailable (private mode) */ }
             });
 
             document.addEventListener('keydown', function (e) {
@@ -314,15 +340,165 @@ if (!defined('JD_NAV_RENDERED')) {
         })();
     </script>
 
+    <!-- ── Auto-scroll to main content after in-site navigation ── -->
+    <script>
+        (function () {
+            var current = <?= json_encode($jdNavCurrent ?? '') ?>;
+            var isHome = /^index\.php$/i.test(current);
+            var flag = null;
+
+            try { flag = sessionStorage.getItem('jdAutoScroll'); } catch (e) { }
+
+            // Only act on an explicit navigation request, never on Home, and
+            // never on a direct open / refresh (no flag present).
+            if (isHome) {
+                try { sessionStorage.removeItem('jdAutoScroll'); } catch (e) { }
+                return;
+            }
+            if (flag !== '1') return;
+
+            // Consume the flag immediately so the scroll happens exactly once
+            // (prevents loops and repeated auto-scrolling on back/forward).
+            try { sessionStorage.removeItem('jdAutoScroll'); } catch (e) { }
+
+            var done = false;
+            function scrollToContent() {
+                if (done) return;
+                done = true;
+
+                // The main content is always the element right after the hero.
+                var hero = document.querySelector('.hero');
+                var target = hero ? hero.nextElementSibling : null;
+                if (!target) {
+                    target = document.querySelector('.practice-section, .expertise, .contact-section, main');
+                }
+                if (!target) return;
+
+                // Offset for the sticky/fixed navigation bar so headings show.
+                var nav = document.querySelector('.jdnav');
+                var offset = nav ? nav.offsetHeight : 0;
+                var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                if (y < 0) y = 0;
+
+                var reduce = window.matchMedia &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var behavior = reduce ? 'auto' : 'smooth';
+
+                if ('scrollBehavior' in document.documentElement.style) {
+                    window.scrollTo({ top: y, behavior: behavior });
+                } else {
+                    window.scrollTo(0, y);
+                }
+            }
+
+            // Run after layout is settled (hero uses background images that
+            // affect the load event) for an accurate target position.
+            window.addEventListener('load', function () {
+                window.requestAnimationFrame
+                    ? window.requestAnimationFrame(scrollToContent)
+                    : setTimeout(scrollToContent, 0);
+            });
+        })();
+    </script>
+
+    <!-- ── Contact icon feedback (copy + toast) ── -->
+    <style>
+        .jd-contact-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(20px);
+            max-width: 90vw;
+            padding: 12px 22px;
+            border-radius: 12px 0 12px 0;
+            background: linear-gradient(120deg, #b9967e, #a37f66);
+            color: #fff;
+            font-family: "DM Sans", Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: .3px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100000;
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        .jd-contact-toast.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .jd-contact-toast {
+                transition: none;
+            }
+        }
+    </style>
+    <script>
+        (function () {
+            var toast = null;
+            var timer = null;
+
+            function showToast(msg) {
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.className = 'jd-contact-toast';
+                    toast.setAttribute('role', 'status');
+                    toast.setAttribute('aria-live', 'polite');
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = msg;
+                void toast.offsetWidth; // reflow so the transition replays
+                toast.classList.add('is-visible');
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    toast.classList.remove('is-visible');
+                }, 2200);
+            }
+
+            function copyText(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(function () { });
+                } else {
+                    try {
+                        var t = document.createElement('textarea');
+                        t.value = text;
+                        document.body.appendChild(t);
+                        t.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(t);
+                    } catch (e) { }
+                }
+            }
+
+            // Capture phase so the feedback always fires, even if a card or
+            // overlay sits above the icon. Native mailto:/tel: still proceeds.
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest && e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+                if (!a) return;
+                if (!a.closest('.team-preview-social') && !a.closest('.social')) return;
+
+                var href = a.getAttribute('href') || '';
+                var val = href.replace(/^mailto:/i, '').replace(/^tel:/i, '');
+                if (!val) return;
+
+                copyText(val);
+                showToast(/^mailto:/i.test(href) ? 'Email copied: ' + val : 'Phone copied: ' + val);
+            }, true);
+        })();
+    </script>
+
     <!-- ── Premium adaptive ambient cursor glow ── -->
     <style>
         .jd-ambient-glow {
             position: fixed;
             top: 0;
             left: 0;
-            width: 460px;
-            height: 460px;
-            margin: -230px 0 0 -230px;
+            width: 260px;
+            height: 260px;
+            margin: -130px 0 0 -130px;
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
@@ -332,11 +508,11 @@ if (!defined('JD_NAV_RENDERED')) {
             will-change: transform, opacity, background;
             mix-blend-mode: screen;
             background: radial-gradient(circle at center,
-                    rgba(255, 255, 255, 0.22) 0%,
-                    rgba(255, 255, 255, 0.10) 28%,
-                    rgba(255, 255, 255, 0.03) 52%,
-                    rgba(255, 255, 255, 0) 70%);
-            filter: blur(4px);
+                    rgba(255, 255, 255, 0.28) 0%,
+                    rgba(255, 255, 255, 0.12) 30%,
+                    rgba(255, 255, 255, 0.03) 56%,
+                    rgba(255, 255, 255, 0) 72%);
+            filter: blur(3px);
         }
 
         .jd-ambient-glow.is-visible {
@@ -346,10 +522,10 @@ if (!defined('JD_NAV_RENDERED')) {
         .jd-ambient-glow.is-light {
             mix-blend-mode: multiply;
             background: radial-gradient(circle at center,
-                    rgba(18, 20, 26, 0.30) 0%,
-                    rgba(18, 20, 26, 0.14) 30%,
-                    rgba(18, 20, 26, 0.04) 54%,
-                    rgba(18, 20, 26, 0) 72%);
+                    rgba(18, 20, 26, 0.34) 0%,
+                    rgba(18, 20, 26, 0.16) 32%,
+                    rgba(18, 20, 26, 0.04) 58%,
+                    rgba(18, 20, 26, 0) 74%);
         }
 
         @media (prefers-reduced-motion: reduce) {

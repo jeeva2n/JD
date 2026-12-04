@@ -1,0 +1,795 @@
+/* ==========================================================================
+   JD ASSOCIATES LLP — About Us Page
+   Premium law-firm design with elegant typography, photo frame,
+   and clean section layouts.
+   ========================================================================== */
+
+/* ── Font Faces ── */
+@font-face {
+    font-family: "Marcellus";
+    src: url("../../fonts/marcellus-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("../../fonts/dm-sans-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* ── Base ── */
+body {
+    margin: 0;
+    background: #f4eee5 url('../../images/people-bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* ── Hero Section ── */
+.hero.practice-hero {
+    --hero-ink: #f4eee3;
+    --hero-gold: #b8967e;
+    position: relative;
+    height: calc(100svh - 126px);
+    min-height: 500px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero.practice-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg,
+            rgba(7, 9, 13, .7) 0%,
+            rgba(7, 9, 13, .5) 36%,
+            rgba(7, 9, 13, .1) 68%,
+            rgba(7, 9, 13, .3) 100%),
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .025) 0%,
+            transparent 22%,
+            rgba(0, 0, 0, .2) 100%);
+}
+
+.hero.practice-hero .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1320px, calc(100% - 120px));
+    height: 100%;
+    margin: 0 auto;
+    padding: clamp(54px, 7vh, 86px) 0 clamp(44px, 6vh, 72px);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.hero.practice-hero .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding-left: 0;
+}
+
+.hero.practice-hero .eyebrow {
+    position: relative;
+    margin: 0 0 20px;
+    color: var(--hero-gold);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 30px;
+    text-transform: uppercase;
+}
+
+.hero.practice-hero h1 {
+    position: relative;
+    margin: 0;
+    color: var(--hero-ink);
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 5.55vw, 72px);
+    font-weight: 400;
+    line-height: 1.175;
+    letter-spacing: normal;
+}
+
+.hero.practice-hero h1 span {
+    display: block;
+    white-space: nowrap;
+}
+
+.hero.practice-hero .hero-subtitle {
+    margin: 16px 0 0;
+    color: #d3b58a;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 1.65vw, 24px);
+    font-weight: 400;
+    letter-spacing: .17em;
+    line-height: 1.45;
+}
+
+.hero.practice-hero .hero-description {
+    max-width: 600px;
+    margin: 24px auto 0;
+    color: #c6c4c0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 32px;
+}
+
+@media (max-width: 980px) {
+    .hero.practice-hero {
+        height: auto;
+        min-height: 400px;
+        padding: 60px 20px;
+    }
+
+    .hero.practice-hero .hero-inner {
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero.practice-hero h1 {
+        font-size: clamp(36px, 8vw, 48px);
+    }
+
+    .hero.practice-hero .hero-subtitle {
+        font-size: clamp(16px, 3.5vw, 20px);
+    }
+
+    .hero.practice-hero .hero-description {
+        font-size: 16px;
+        line-height: 28px;
+    }
+}
+
+/* ==========================================================================
+   Practice Section — Shared Container
+   ========================================================================== */
+.practice-section {
+    --paper: #f4eee5;
+    --ink: #554d45;
+    --rule: #c5bdb3;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px clamp(20px, 4vw, 60px) 100px !important;
+    font-family: "DM Sans", "Century Gothic", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.practice-section * {
+    box-sizing: border-box;
+}
+
+/* ── Section Heading ── */
+.practice-heading {
+    text-align: center;
+    margin: 0 0 56px !important;
+    max-width: 800px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.practice-heading h1,
+.practice-heading h2 {
+    font-family: "Marcellus", Georgia, 'Times New Roman', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    line-height: 1.2;
+    font-weight: 400;
+    color: #332720;
+    margin: 0 0 12px;
+    padding: 0;
+    text-align: center;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.practice-heading p {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    color: #6b5d50;
+    font-weight: 400;
+}
+
+/* ==========================================================================
+   Who We Are — Two-Column Layout with Photo Frame
+   ========================================================================== */
+.about-intro {
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 56px !important;
+    align-items: center;
+}
+
+.about-copy {
+    font-family: "DM Sans", "Century Gothic", Arial, sans-serif;
+    font-size: clamp(20px, 1.45vw, 24px);
+    line-height: 1.9;
+    color: #4a443c;
+    letter-spacing: 0.1px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.about-copy p {
+    margin: 0 0 22px;
+}
+
+.about-copy p:last-child {
+    margin-bottom: 0;
+}
+
+/* "Meet Our Team" link */
+.about-copy .text-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: "Marcellus", Georgia, "Times New Roman", serif;
+    font-size: clamp(16px, 1.2vw, 19px);
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    color: #8f6c38;
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(176, 138, 79, 0.5);
+    transition: color 220ms ease, border-color 220ms ease;
+}
+
+.about-copy .text-link:hover {
+    color: #332720;
+    border-color: #332720;
+}
+
+/* ── Photo Frame (decorative) ── */
+.about-photo-frame {
+    position: relative;
+    width: clamp(300px, 56vw, 640px);
+    max-width: 100%;
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px 28px 4px 28px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #e8e0d3 0%, #d8cfc2 100%);
+    box-shadow: 0 20px 48px rgba(51, 39, 32, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(185, 150, 126, 0.3);
+    border-radius: 4px 28px 4px 28px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.about-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+
+.about-photo-frame__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: #8a6b4f;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    padding: 40px;
+}
+
+.about-photo-frame__placeholder svg {
+    width: 64px;
+    height: 64px;
+    opacity: 0.5;
+}
+
+.about-photo-frame__placeholder span {
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Firm Leadership — Card Grid
+   ========================================================================== */
+.leadership-grid {
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 32px !important;
+    align-items: stretch;
+}
+
+.leader-profile {
+    background: #faf7f2;
+    border: 1px solid #ddd3c6;
+    border-radius: 4px 24px 4px 24px;
+    padding: 32px 28px 36px;
+    box-shadow: 0 12px 32px rgba(51, 39, 32, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.leader-profile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(51, 39, 32, 0.13);
+}
+
+.leader-profile h3 {
+    margin: 0 0 8px;
+    font-family: "Marcellus", Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 400;
+    color: #332720;
+}
+
+.leader-profile .leader-role {
+    margin: 0 0 4px;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #8a6b4f;
+}
+
+.leader-profile>p:not(.leader-role) {
+    margin: 14px 0 0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #554d45;
+}
+
+.leader-profile>p:last-child {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.leader-profile a {
+    color: #8a6b4f;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.leader-profile a:hover {
+    color: #5f4734;
+}
+
+/* ==========================================================================
+   Community Contribution & Access to Justice
+   ========================================================================== */
+.community-section {
+    width: 100% !important;
+    max-width: 1000px !important;
+    margin: 0 auto !important;
+}
+
+.community-card {
+    background: linear-gradient(160deg, #332720 0%, #41465f 100%);
+    color: #f4eee5;
+    border-radius: 4px 28px 4px 28px;
+    padding: 48px 48px 52px;
+    box-shadow: 0 20px 48px rgba(51, 39, 32, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.community-card::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(227, 198, 94, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.community-card p {
+    margin: 0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #d3b58a;
+    position: relative;
+    z-index: 1;
+}
+
+.community-card p strong {
+    color: #e3c65e;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* ── 1200px — Tablet landscape ── */
+@media (max-width: 1200px) {
+    .about-intro {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+        max-width: 760px !important;
+    }
+
+    .about-photo-frame {
+        max-width: 440px;
+        order: -1;
+    }
+
+    .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 24px !important;
+        max-width: 760px !important;
+    }
+
+    .leader-profile:last-child {
+        grid-column: 1 / -1;
+        max-width: 50%;
+        justify-self: center;
+    }
+}
+
+/* ── 900px — Tablet portrait ── */
+@media (max-width: 900px) {
+    .practice-section {
+        padding: 12px 24px 80px !important;
+    }
+
+    .leadership-grid {
+        grid-template-columns: 1fr !important;
+        max-width: 480px !important;
+    }
+
+    .leader-profile:last-child {
+        grid-column: auto;
+        max-width: 100%;
+    }
+
+    .community-card {
+        padding: 36px 28px 40px;
+    }
+}
+
+/* ── 560px — Mobile standard ── */
+@media (max-width: 560px) {
+
+    .practice-heading h1,
+    .practice-heading h2 {
+        font-size: 28px !important;
+    }
+
+    .practice-heading p {
+        font-size: 14px !important;
+    }
+
+    .about-copy {
+        font-size: 18px !important;
+        line-height: 1.85 !important;
+    }
+
+    .about-photo-frame {
+        max-width: 320px;
+    }
+
+    .leader-profile {
+        padding: 26px 22px 30px !important;
+    }
+
+    .leader-profile h3 {
+        font-size: 20px !important;
+    }
+
+    .leader-profile>p:not(.leader-role) {
+        font-size: 14px !important;
+    }
+
+    .community-card {
+        padding: 28px 22px 32px !important;
+    }
+
+    .community-card p {
+        font-size: 15px !important;
+    }
+}
+
+/* ── 375px — Mobile small ── */
+@media (max-width: 375px) {
+    .practice-section {
+        padding: 12px 16px 60px !important;
+    }
+
+    .about-photo-frame {
+        max-width: 260px;
+    }
+
+    .leader-profile {
+        padding: 22px 18px 26px !important;
+    }
+
+    .leader-profile h3 {
+        font-size: 18px !important;
+    }
+
+    .community-card {
+        padding: 24px 18px 28px !important;
+    }
+}
+
+/* ── 1201px+ — Desktop ── */
+@media (min-width: 1201px) {
+    .about-intro {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 56px !important;
+        max-width: 1400px !important;
+    }
+
+    .leadership-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 32px !important;
+        max-width: 1400px !important;
+    }
+
+    .leader-profile:last-child {
+        grid-column: auto;
+        max-width: 100%;
+    }
+}
+
+/* ── Philosophy cards ── */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: min(100%, 1320px);
+    margin: 0 auto;
+}
+
+.value-card {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(176, 138, 79, 0.3);
+    border-top: 3px solid #b08a4f;
+    padding: 40px 34px;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(37, 37, 37, 0.08);
+    transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 44px rgba(37, 37, 37, 0.14);
+}
+
+.value-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(176, 138, 79, 0.4);
+    border-radius: 50%;
+    color: #8f6c38;
+    background: #fbf6ee;
+}
+
+.value-card__icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.value-card h3 {
+    margin: 0 0 12px;
+    color: #332720;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    letter-spacing: -0.4px;
+}
+
+.value-card p {
+    margin: 0;
+    color: #6b6258;
+    font-size: 15.5px;
+    line-height: 1.75;
+}
+
+/* ── Approach steps ── */
+.approach-list {
+    list-style: none;
+    width: min(100%, 1080px);
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.approach-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(176, 138, 79, 0.28);
+    padding: 24px 30px;
+    box-shadow: 0 10px 26px rgba(37, 37, 37, 0.06);
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.approach-step:hover {
+    border-color: rgba(176, 138, 79, 0.6);
+    box-shadow: 0 16px 36px rgba(37, 37, 37, 0.12);
+    transform: translateX(4px);
+}
+
+.approach-step__num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #b08a4f;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.approach-step h3 {
+    margin: 2px 0 6px;
+    color: #332720;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    letter-spacing: -0.3px;
+}
+
+.approach-step p {
+    margin: 0;
+    color: #6b6258;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ── Vision / Mission / Commitment panels ── */
+.info-panel {
+    width: min(100%, 1080px);
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(176, 138, 79, 0.28);
+    border-left: 4px solid #b08a4f;
+    padding: 40px 46px;
+    box-shadow: 0 14px 34px rgba(37, 37, 37, 0.08);
+}
+
+.info-panel p {
+    margin: 0 0 18px;
+    color: #4a443c;
+    font-size: 16.5px;
+    line-height: 1.85;
+}
+
+.info-panel p:last-child {
+    margin-bottom: 0;
+}
+
+.commitment-panel {
+    width: min(100%, 1080px);
+    margin: 0 auto;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(176, 138, 79, 0.32);
+    padding: 52px 46px;
+    box-shadow: 0 16px 40px rgba(37, 37, 37, 0.1);
+}
+
+.commitment-panel p {
+    margin: 0 0 16px;
+    color: #4a443c;
+    font-size: 16.5px;
+    line-height: 1.85;
+}
+
+.commitment-panel__tagline {
+    color: #332720 !important;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.commitment-panel__sub {
+    color: #8f6c38 !important;
+    font-style: italic;
+}
+
+.commitment-panel .button-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 34px;
+    background: #b08a4f;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    transition: background 220ms ease, transform 220ms ease;
+}
+
+.commitment-panel .button-link:hover {
+    background: #8f6c38;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .value-card,
+    .approach-step,
+    .commitment-panel .button-link {
+        transition: none;
+    }
+}
+
+/* ── Decorative graphic containment & overflow guard ── */
+.about-intro {
+    min-width: 0;
+}
+
+.about-photo-frame {
+    max-width: 100%;
+}
+
+@media (max-width: 1200px) {
+    .about-photo-frame {
+        width: clamp(300px, 60vw, 560px);
+    }
+}
+
+@media (max-width: 560px) {
+    .about-photo-frame {
+        width: clamp(260px, 78vw, 440px);
+    }
+}
+
+@media (max-width: 375px) {
+    .about-photo-frame {
+        width: clamp(230px, 74vw, 340px);
+    }
+}

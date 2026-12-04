@@ -30,7 +30,7 @@ body {
     --hero-ink: #f4eee3;
     --hero-gold: #b8967e;
     position: relative;
-    height: calc(100svh - 98px);
+    height: calc(100svh - 126px);
     min-height: 500px;
     overflow: hidden;
     isolation: isolate;

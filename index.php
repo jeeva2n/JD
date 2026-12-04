@@ -10,16 +10,20 @@ function esc($value)
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
-$logo = file_exists(__DIR__ . '/assets/logo.svg') ? 'assets/logo.svg' : (file_exists(__DIR__ . '/assets/logo.png') ? 'assets/logo.png' : '');
+$logo = file_exists(__DIR__ . '/assets/images/Logo.jpeg')
+    ? 'assets/images/Logo.jpeg'
+    : (file_exists(__DIR__ . '/assets/logo.svg') ? 'assets/logo.svg' : (file_exists(__DIR__ . '/assets/logo.png') ? 'assets/logo.png' : ''));
 ?>
 <!doctype html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
+    <base href="<?php echo rtrim(BASE_PATH, '/') . '/'; ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc($firm) ?> | Advocates & Legal Consultants</title>
     <link rel="stylesheet" href="assets/css/pages/home.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
     <link rel="preload" as="image" href="assets/images/golden-lady-justice.png" fetchpriority="high">
     <link rel="preload" as="font" href="assets/fonts/marcellus-latin.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
@@ -36,32 +40,32 @@ $logo = file_exists(__DIR__ . '/assets/logo.svg') ? 'assets/logo.svg' : (file_ex
     </div>
     <?php require __DIR__ . '/includes/nav.php'; ?>
     <aside class="social-dock" aria-label="Connect with us">
-        <a class="social-dock__link social-dock__whatsapp" href="https://wa.me/919876543210" target="_blank"
-            rel="noopener" aria-label="Chat on WhatsApp">
+        <a class="social-dock__link social-dock__whatsapp" href="https://wa.me/919884728889" target="_blank"
+            rel="noopener noreferrer" aria-label="Chat on WhatsApp">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
             </svg>
             <span class="social-dock__tooltip">WhatsApp</span>
         </a>
-        <a class="social-dock__link social-dock__facebook" href="https://facebook.com" target="_blank" rel="noopener"
-            aria-label="Visit our Facebook page">
+        <a class="social-dock__link social-dock__facebook" href="https://facebook.com" target="_blank"
+            rel="noopener noreferrer" aria-label="Visit our Facebook page">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
             </svg>
             <span class="social-dock__tooltip">Facebook</span>
         </a>
-        <a class="social-dock__link social-dock__instagram" href="https://instagram.com" target="_blank" rel="noopener"
-            aria-label="Follow us on Instagram">
+        <a class="social-dock__link social-dock__instagram" href="https://instagram.com" target="_blank"
+            rel="noopener noreferrer" aria-label="Follow us on Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
             </svg>
             <span class="social-dock__tooltip">Instagram</span>
         </a>
-        <a class="social-dock__link social-dock__linkedin" href="https://linkedin.com" target="_blank" rel="noopener"
-            aria-label="Connect on LinkedIn">
+        <a class="social-dock__link social-dock__linkedin" href="https://linkedin.com" target="_blank"
+            rel="noopener noreferrer" aria-label="Connect on LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -69,7 +73,7 @@ $logo = file_exists(__DIR__ . '/assets/logo.svg') ? 'assets/logo.svg' : (file_ex
             <span class="social-dock__tooltip">LinkedIn</span>
         </a>
         <a class="social-dock__link social-dock__map" href="https://maps.google.com/?q=JD+Associates+LLP+Chennai"
-            target="_blank" rel="noopener" aria-label="Find us on the map">
+            target="_blank" rel="noopener noreferrer" aria-label="Find us on the map">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                     d="M12 0C7.802 0 4 3.403 4 7.602 4 11.8 7.469 16.812 10.817 21.093A2.002 2.002 0 0012 22a2.002 2.002 0 001.183-.907C16.531 16.812 20 11.8 20 7.602 20 3.403 16.198 0 12 0zm0 11a3 3 0 110-6 3 3 0 010 6z" />
@@ -382,22 +386,61 @@ $logo = file_exists(__DIR__ . '/assets/logo.svg') ? 'assets/logo.svg' : (file_ex
                     <article class="team-preview-card">
                         <div class="team-preview-photo" style="background:#d2cfc7;"></div>
                         <div class="team-preview-info">
-                            <h3>MAHESH AGARWAL</h3>
-                            <p>PARTNER</p>
+                            <h3>PAUL CHARLES NOVA</h3>
+                            <p>DIRECTOR – HR &amp; IR</p>
+                            <div class="team-preview-social">
+                                <a href="mailto:Advocatechristy@gmail.com" aria-label="Email Paul Charles Nova"><svg
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M2.2 5.1A2.4 2.4 0 0 1 4.5 3.5h15a2.4 2.4 0 0 1 2.3 1.6L12 11.4 2.2 5.1Zm-.2 2.2v11.2a2.5 2.5 0 0 0 2.5 2.5h15a2.5 2.5 0 0 0 2.5-2.5V7.3l-9.5 6.1a1 1 0 0 1-1.1 0L2 7.3Z" />
+                                    </svg></a>
+                                <a href="tel:9884728889" aria-label="Call Paul Charles Nova"><svg viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.24 1l-2.24 2.2Z" />
+                                    </svg></a>
+                            </div>
                         </div>
                     </article>
                     <article class="team-preview-card center">
-                        <div class="team-preview-photo" style="background:#d2cfc7;"></div>
+                        <img class="team-preview-photo" src="assets/images/doss.jpeg"
+                            alt="Portrait of Advocate D. Davis Simon Christy Doss" loading="lazy" decoding="async">
                         <div class="team-preview-info">
-                            <h3>E.C. AGRAWALA</h3>
-                            <p>FOUNDING PARTNER</p>
+                            <h3>ADVOCATE D. DAVIS SIMON CHRISTY DOSS</h3>
+                            <p>MANAGING DIRECTOR</p>
+                            <div class="team-preview-social">
+                                <a href="mailto:Advocatechristy@gmail.com"
+                                    aria-label="Email Advocate D. Davis Simon Christy Doss"><svg viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M2.2 5.1A2.4 2.4 0 0 1 4.5 3.5h15a2.4 2.4 0 0 1 2.3 1.6L12 11.4 2.2 5.1Zm-.2 2.2v11.2a2.5 2.5 0 0 0 2.5 2.5h15a2.5 2.5 0 0 0 2.5-2.5V7.3l-9.5 6.1a1 1 0 0 1-1.1 0L2 7.3Z" />
+                                    </svg></a>
+                                <a href="tel:9884728889" aria-label="Call Advocate D. Davis Simon Christy Doss"><svg
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.24 1l-2.24 2.2Z" />
+                                    </svg></a>
+                            </div>
                         </div>
                     </article>
                     <article class="team-preview-card">
-                        <div class="team-preview-photo" style="background:#d2cfc7;"></div>
+                        <img class="team-preview-photo" src="assets/images/divya.jpeg" alt="Portrait of Dhivya P."
+                            loading="lazy" decoding="async">
                         <div class="team-preview-info">
-                            <h3>PARTNER NAME</h3>
-                            <p>PARTNER</p>
+                            <h3>DHIVYA P.</h3>
+                            <p>DIRECTOR</p>
+                            <div class="team-preview-social">
+                                <a href="mailto:dhivya.joyful@gmail.com" aria-label="Email Dhivya P."><svg
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M2.2 5.1A2.4 2.4 0 0 1 4.5 3.5h15a2.4 2.4 0 0 1 2.3 1.6L12 11.4 2.2 5.1Zm-.2 2.2v11.2a2.5 2.5 0 0 0 2.5 2.5h15a2.5 2.5 0 0 0 2.5-2.5V7.3l-9.5 6.1a1 1 0 0 1-1.1 0L2 7.3Z" />
+                                    </svg></a>
+                                <a href="tel:9791052489" aria-label="Call Dhivya P."><svg viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.24 1l-2.24 2.2Z" />
+                                    </svg></a>
+                            </div>
                         </div>
                     </article>
                 </div>
@@ -470,7 +513,7 @@ $logo = file_exists(__DIR__ . '/assets/logo.svg') ? 'assets/logo.svg' : (file_ex
                         </a>
                         <a class="contact-preview-card"
                             href="https://maps.google.com/?q=<?= urlencode($address1 . ' ' . $address2) ?>"
-                            target="_blank" rel="noopener">
+                            target="_blank" rel="noopener noreferrer">
                             <div class="contact-preview-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -490,6 +533,24 @@ $logo = file_exists(__DIR__ . '/assets/logo.svg') ? 'assets/logo.svg' : (file_ex
                                 height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M5 12h14M12 5l7 7-7 7" />
                             </svg></a>
+                    </div>
+                    <div class="contact-preview-map">
+                        <a href="https://www.google.com/maps/search/?api=1&query=13.050538987271981,80.09031297507785"
+                            target="_blank" rel="noopener noreferrer" class="contact-preview-map__link"
+                            aria-label="Open JD Associates LLP office location on Google Maps">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3886.766351435664!2d80.09031297507785!3d13.050538987271981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDAzJzAxLjkiTiA4MMKwMDUnMzQuNCJF!5e0!3m2!1sen!2sin!4v1796362467083!5m2!1sen!2sin"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                            <span class="contact-preview-map__overlay">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                                View on Google Maps
+                            </span>
+                        </a>
                     </div>
                 </div>
             </div>
