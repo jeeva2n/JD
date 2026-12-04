@@ -426,6 +426,7 @@ $workingPrinciples = [
             <a class="button-link" href="contact.php">Book & Contact</a>
         </section>
     </div>
+    <?php require __DIR__ . '/includes/footer-quote.php'; ?>
 </body>
 
 </html>

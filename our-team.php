@@ -300,8 +300,9 @@ function profileLabel($profile, $key, $default)
 
     <section class="practice-section" aria-labelledby="profiles-title">
         <header class="practice-heading">
-            <h2 id="profiles-title">Leadership Profiles</h2>
-            <p>Detailed professional backgrounds of our firm's leadership.</p>
+            <h2 id="profiles-title">The People Behind Your Legal Journey</h2>
+            <p>Meet the experienced leaders who bring integrity, insight and a personal commitment to every matter we
+                handle — so you always know who is standing beside you.</p>
         </header>
         <div class="profile-details">
             <div class="team-carousel team-carousel--profiles" id="profiles-carousel" data-carousel role="region"
@@ -548,6 +549,7 @@ function profileLabel($profile, $key, $default)
             document.querySelectorAll('[data-carousel]').forEach(init);
         })();
     </script>
+    <?php require __DIR__ . '/includes/footer-quote.php'; ?>
 </body>
 
 </html>

@@ -215,6 +215,10 @@ $faqs = [
                         <li><?= icon('check') ?><span>Flexible in-person, phone, or online consultations.</span></li>
                         <li><?= icon('check') ?><span>Reviewed by an experienced legal professional.</span></li>
                     </ul>
+                    <img class="appointment-aside__image"
+                        src="assets/images/Luxury%20Law%20Books%20and%20Gavel%20Branding%20Set.png"
+                        alt="Luxury Law Books and Gavel — JD ASSOCIATES LLP legal consultation" loading="lazy"
+                        decoding="async" width="640" height="480">
                 </div>
 
                 <form class="appointment-form" method="post" action="contact.php#appointment" novalidate>
@@ -378,7 +382,10 @@ $faqs = [
                         </div>
                     </div>
                     <div class="visit-map">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3886.766351435664!2d80.09031297507785!3d13.050538987271981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDAzJzAxLjkiTiA4MMKwMDUnMzQuNCJF!5e0!3m2!1sen!2sin!4v1796362467083!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3886.766351435664!2d80.09031297507785!3d13.050538987271981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDAzJzAxLjkiTiA4MMKwMDUnMzQuNCJF!5e0!3m2!1sen!2sin!4v1796362467083!5m2!1sen!2sin"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
                 </div>
             </div>

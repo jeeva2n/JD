@@ -40,7 +40,8 @@ $metaDesc = 'Learn about JD ASSOCIATES LLP, a Chennai-based law firm guided by i
         </header>
         <div class="about-intro">
             <div class="about-copy">
-                <p>JD ASSOCIATES LLP is a law firm based in Chennai, Tamil Nadu, built on the principles of integrity,
+                <p><b>JD ASSOCIATES LLP</b> is a law firm based in Chennai, Tamil Nadu, built on the principles of
+                    integrity,
                     professional responsibility and commitment to justice.</p>
                 <p>We believe that effective legal practice begins with understanding. Every client, organisation and
                     legal matter comes with its own circumstances and challenges. We take a thoughtful and practical
@@ -184,6 +185,7 @@ $metaDesc = 'Learn about JD ASSOCIATES LLP, a Chennai-based law firm guided by i
             <a class="button-link" href="contact.php">Book & Contact</a>
         </div>
     </section>
+    <?php require __DIR__ . '/includes/footer-quote.php'; ?>
 </body>
 
 </html>

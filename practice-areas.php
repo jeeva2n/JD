@@ -118,6 +118,7 @@ function icon($name)
         </ul>
         </div>
     </section>
+    <?php require __DIR__ . '/includes/footer-quote.php'; ?>
 </body>
 
 </html>

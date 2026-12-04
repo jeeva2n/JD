@@ -35,6 +35,8 @@
     </div>
 </footer>
 
+<?php require __DIR__ . '/footer-quote.php'; ?>
+
 </body>
 
 </html>

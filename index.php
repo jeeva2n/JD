@@ -579,6 +579,7 @@ $logo = file_exists(__DIR__ . '/assets/images/Logo.jpeg')
             panel.addEventListener('submit', event => { event.preventDefault(); const term = document.querySelector('#site-search').value.trim().toLowerCase(); const found = document.querySelector('main').innerText.toLowerCase().includes(term); document.querySelector('#search-status').textContent = found ? 'Text found in the hero section.' : 'No matching text on this page.'; if (found) document.querySelector('#hero-title').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
         }
     </script>
+    <?php require __DIR__ . '/includes/footer-quote.php'; ?>
 </body>
 
 </html>
